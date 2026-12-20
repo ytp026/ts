@@ -38,7 +38,7 @@ class SiteNavTests(unittest.TestCase):
 
     def test_menu_collapses_into_three_categories(self):
         groups = {
-            "nav-viz": ("Data Viz", ["index.html", "history.html", "theatres.html", "tony-awards.html"]),
+            "nav-viz": ("Explore Broadway", ["index.html", "history.html", "theatres.html", "tony-awards.html"]),
             "nav-study": ("Behind the Numbers", ["tony-study.html", "models.html"]),
             "nav-fun": ("Just for fun", ["rush.html", "game.html", "memories.html"]),
         }
