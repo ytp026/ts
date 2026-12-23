@@ -9,7 +9,7 @@ on:
       - "tests/**"
   schedule:
     # Tuesday after the usual publication, Thursday retry for delayed releases.
-    - cron: "0 23 * * 2,4"
+    - cron: "17 23 * * 2,4"
   workflow_dispatch:
 
 permissions:
