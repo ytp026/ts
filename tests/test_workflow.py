@@ -31,7 +31,7 @@ class WorkflowTests(unittest.TestCase):
         workflow = (root / ".github/workflows/refresh-broadway.yml").read_text()
         for required in [
             "push:", "schedule:", "workflow_dispatch:",
-            'cron: "0 23 * * 2,4"',
+            'cron: "17 23 * * 2,4"',
             "if: github.ref_name == github.event.repository.default_branch",
             "contents: write", "pages: write", 'node-version: "24"',
             "python scripts/refresh_broadway.py",
