@@ -1,0 +1,39 @@
+name: Supabase keep-alive
+
+# Free-plan Supabase projects pause after ~7 days of low database activity.
+# One tiny read every two days keeps timeline_memories reachable.
+# Uses the public publishable key already shipped in supabase-config.js.
+
+on:
+  schedule:
+    - cron: "17 23 */2 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read one row from timeline_memories
+        run: |
+          url=$(grep -oE 'https://[a-z0-9]+\.supabase\.co' supabase-config.js | head -1)
+          key=$(grep -oE '(sb_publishable_[A-Za-z0-9_-]+|eyJ[A-Za-z0-9._-]+)' supabase-config.js | head -1)
+          test -n "$url" && test -n "$key"
+          for i in 1 2 3; do
+            code=$(curl -s -o /tmp/resp.json -w '%{http_code}' \
+              "$url/rest/v1/timeline_memories?select=id&limit=1" \
+              -H "apikey: $key" -H "Authorization: Bearer $key")
+            echo "attempt $i: HTTP $code"
+            if [ "$code" = "200" ]; then exit 0; fi
+            if [ "$code" = "540" ]; then
+              echo "Project is paused; resume it from the Supabase dashboard."
+              exit 1
+            fi
+            sleep 10
+          done
+          cat /tmp/resp.json
+          exit 1
