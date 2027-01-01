@@ -73,8 +73,9 @@
       <h1>Forecast Broadway. Spot closing risk.</h1>
       <p class="intro">
         These models predict next week's gross and estimate the chance a production closes
-        within eight weeks. Results are compared with simple baselines, rescored weekly,
-        and monitored for drift and live error before being used.
+        within eight weeks. Results are compared with simple baselines and checked for drift and live error.
+        This page shows a frozen snapshot scored on data through 2026-11-01;
+        the weekly box-office refresh does not rescore these models.
       </p>
       <p class="ml-note">
         Every number below is loaded from JSON written by the pipeline in
@@ -106,8 +107,8 @@
       </div>
       <div class="reader-guide-grid">
         <a href="#forecast"><span>01 · Is it useful?</span><strong>Compare with simple baselines</strong><small>Forecast error, classification lift, and feature dependence.</small></a>
-        <a href="#predictions"><span>02 · What should I inspect?</span><strong>Review this week's risk scores</strong><small>Production-level estimates with local explanations.</small></a>
-        <a href="#monitoring"><span>03 · Can I trust it now?</span><strong>Check drift and live error</strong><small>Operational signals before relying on current predictions.</small></a>
+        <a href="#predictions"><span>02 · What should I inspect?</span><strong>Review the snapshot risk scores</strong><small>Production-level estimates with local explanations.</small></a>
+        <a href="#monitoring"><span>03 · Can I trust it now?</span><strong>Check drift and live error</strong><small>Snapshot health signals from the last scoring run.</small></a>
       </div>
     </section>
 
@@ -146,7 +147,7 @@
       <div class="section-heading">
         <div>
           <p class="section-label">2 · Batch scoring</p>
-          <h2 id="predictions-title">Closing-risk watchlist for the week ending <span id="ml-target-week">…</span></h2>
+          <h2 id="predictions-title">Closing-risk watchlist for the week ending <span id="ml-target-week">…</span> (frozen snapshot)</h2>
         </div>
         <p>A ranked screening view for the next eight weeks. Start with the model's estimate, then read occupancy and the strongest drivers before deciding what deserves attention.</p>
       </div>
@@ -196,7 +197,7 @@
           <p class="section-label">3 · Monitoring</p>
           <h2 id="monitoring-title">Drift and live error</h2>
         </div>
-        <p>Is the model still safe to trust? Every week the GitHub Actions job runs two checks. <b>Drift:</b> are this week's inputs (gross, seats filled, ticket price, weekly change, show age) still shaped like the data the model learned from? Scored with the population stability index (PSI): under 0.1 = no real change, 0.1–0.25 = some change, over 0.25 = a big change worth checking. <b>Live error:</b> each forecast is saved when it is made, then compared with the gross actually reported a week later.</p>
+        <p>Is the model still safe to trust? Two checks were run for this snapshot (data through 2026-11-01); they are not currently rerun weekly. <b>Drift:</b> are the scored week's inputs (gross, seats filled, ticket price, weekly change, show age) still shaped like the data the model learned from? Scored with the population stability index (PSI): under 0.1 = no real change, 0.1–0.25 = some change, over 0.25 = a big change worth checking. <b>Live error:</b> forecasts were saved when made, then compared with the gross actually reported a week later.</p>
       </div>
       <div class="ml-two-col">
         <article class="ml-panel">
@@ -257,9 +258,9 @@
         <article class="ml-panel">
           <h3>Deployment</h3>
           <ul class="ml-list">
-            <li>A weekly GitHub Actions workflow runs the tests, retrains, logs the run to MLflow (artifact), batch-scores the latest week, and commits static JSON.</li>
+            <li>The pipeline is designed to run as a GitHub Actions workflow (tests, retrain, MLflow artifact, batch scoring, static JSON commit), but that weekly ML workflow is not currently enabled; the results above are the 2026-11-01 snapshot. Box-office data elsewhere on this site does refresh weekly.</li>
             <li>GitHub Pages serves the JSON; there is no server or external host.</li>
-            <li>Code: <a href="https://github.com/ytp026/ts#2-forecasting-with-mlops-on-github-actions" target="_blank" rel="noopener">weekly workflow</a>, <a href="https://github.com/ytp026/ts/blob/main/scripts/forecast.py" target="_blank" rel="noopener">forecast.py</a>, <a href="https://github.com/ytp026/ts/blob/main/scripts/nlp_lift.py" target="_blank" rel="noopener">nlp_lift.py</a>.</li>
+            <li>Code: <a href="https://github.com/ytp026/ts#2-forecasting-with-mlops-on-github-actions" target="_blank" rel="noopener">pipeline overview</a>, <a href="https://github.com/ytp026/ts/blob/main/scripts/forecast.py" target="_blank" rel="noopener">forecast.py</a>, <a href="https://github.com/ytp026/ts/blob/main/scripts/nlp_lift.py" target="_blank" rel="noopener">nlp_lift.py</a>.</li>
           </ul>
         </article>
       </div>
