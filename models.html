@@ -191,6 +191,41 @@
       </article>
     </section>
 
+    <section class="report-section ml-section" id="calibration" aria-labelledby="calibration-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-label">2.5 · Calibration &amp; segments</p>
+          <h2 id="calibration-title">Are the probabilities honest? Where is error worst?</h2>
+        </div>
+        <p>Computed in your browser from the same published JSON as the charts above
+           (snapshot, data through 2026-11-01) — nothing hand-entered.</p>
+      </div>
+      <div class="reader-guide-grid">
+        <a href="#predictions">
+          <span>Closing-risk Brier score</span>
+          <strong id="cal-brier">—</strong>
+          <small id="cal-brier-note">Lower is better. Compared with always predicting the base rate.</small>
+        </a>
+        <a href="#forecast">
+          <span>Forecast error by show size</span>
+          <strong id="cal-segment">—</strong>
+          <small id="cal-segment-note">MAPE on held-out weeks, split by actual weekly gross.</small>
+        </a>
+        <a href="#methods">
+          <span>Base rate</span>
+          <strong id="cal-base">—</strong>
+          <small>Share of show-weeks that closed within eight weeks in the test set. Any risk score only means something against this.</small>
+        </a>
+      </div>
+      <h3>Label limitations, stated plainly</h3>
+      <ul class="ml-list">
+        <li><b>Planned closings look like failures.</b> A limited engagement ending on schedule and a show closing for weak sales carry the same label, so new and smaller productions can rank high on the watchlist even when sales are strong. The score is a screening device, not a closure announcement.</li>
+        <li><b>Censoring.</b> Shows still running at the snapshot date have no final outcome; their last eight weeks cannot be labeled yet and are excluded from evaluation rather than counted as survivals.</li>
+        <li><b>Precision at the top of the list is not reported</b> because the published snapshot does not include realized closing outcomes for the watchlist week. Reporting it would require the weekly rescoring job, which is not currently enabled.</li>
+        <li><b>MAPE favors big shows.</b> Percentage error on a $200K week counts the same as on a $2M week, so the headline MAPE is reported next to WAPE and median APE, and split by show size above.</li>
+      </ul>
+    </section>
+
     <section class="report-section ml-section" id="monitoring" aria-labelledby="monitoring-title">
       <div class="section-heading">
         <div>
@@ -286,6 +321,39 @@
       legal, or business decisions.
     </p>
   </footer>
+  <script>
+    (async () => {
+      try {
+        const [metrics, backtest] = await Promise.all([
+          fetch("ml/forecast-metrics.json", { cache: "no-store" }).then(r => r.json()),
+          fetch("ml/forecast-backtest.json", { cache: "no-store" }).then(r => r.json())
+        ]);
+        const c = metrics.closingWithin8Weeks;
+        const baseBrier = c.positiveRate * (1 - c.positiveRate);
+        const skill = 1 - c.model.brier / baseBrier;
+        document.querySelector("#cal-brier").textContent = c.model.brier.toFixed(3);
+        document.querySelector("#cal-brier-note").textContent =
+          `vs. ${c.logisticBaseline.brier.toFixed(3)} for logistic regression and ${baseBrier.toFixed(3)} ` +
+          `for always predicting the base rate — a ${(skill * 100).toFixed(0)}% Brier skill score. ` +
+          `AUC ${c.model.rocAuc.toFixed(3)} measures ranking; Brier also punishes overconfident probabilities.`;
+        document.querySelector("#cal-base").textContent = (c.positiveRate * 100).toFixed(1) + "%";
+        const buckets = [[0, 5e5, "under $500K"], [5e5, 1e6, "$500K–$1M"], [1e6, Infinity, "over $1M"]]
+          .map(([lo, hi, label]) => {
+            let n = 0, ape = 0;
+            Object.values(backtest.shows).flat().forEach(([week, actual, model]) => {
+              if (actual >= lo && actual < hi && actual > 0) { n++; ape += Math.abs(model - actual) / actual; }
+            });
+            return { label, n, mape: n ? ape / n * 100 : null };
+          }).filter(b => b.n > 0);
+        const worst = buckets.reduce((a, b) => b.mape > a.mape ? b : a, buckets[0]);
+        document.querySelector("#cal-segment").textContent =
+          buckets.map(b => `${b.label}: ${b.mape.toFixed(1)}%`).join(" · ");
+        document.querySelector("#cal-segment-note").textContent =
+          `Held-out show-weeks per segment: ${buckets.map(b => `${b.label} n=${b.n}`).join(", ")}. ` +
+          `Error is worst for ${worst.label} shows — treat forecasts there as ranges, not points.`;
+      } catch (e) { /* cards keep placeholders if JSON fails to load */ }
+    })();
+  </script>
   <script src="models.js?v=27"></script>
 </body>
 </html>
