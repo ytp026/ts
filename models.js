@@ -1,4 +1,23 @@
 "use strict";
+const VALIDATION_2027_01_01 = {
+  "School Girls; Or, The African Mean Girls Play": "Closed Nov 15, 2026",
+  "The Imaginary Invalid": "Closed Nov 22, 2026",
+  "Two Strangers (Carry a Cake Across New York)": "Closed Nov 29, 2026",
+  "Stranger Things: The First Shadow": "Running — final performance Jan 3, 2027",
+  "SIX: The Musical": "Running — final performance Jan 3, 2027",
+  "& Juliet": "Running — final performance Jan 3, 2027",
+  "Downstate": "Running — final performance Jan 10, 2027",
+  "Much Ado About Nothing": "Running — final performance Jan 10, 2027",
+  "A Few Good Men": "Running — final performance Jan 10, 2027",
+  "Just in Time": "Running — final performance Jan 10, 2027",
+  "Buena Vista Social Club": "Running — final performance Jan 17, 2027",
+  "Other Desert Cities": "Running — final performance Jan 17, 2027",
+  "The Fantasticks": "Running — final performance Feb 7, 2027",
+  "Paranormal Activity": "Running — final performance Feb 28, 2027",
+  "860": "Running — final performance Feb 28, 2027",
+  "The Rocky Horror Show": "Running — extended through May 30, 2027",
+  "Schmigadoon!": "Running — final performance Jun 13, 2027"
+};
 
 window.MlSite = {
   escape(value) {
@@ -428,6 +447,7 @@ window.MlSite = {
         </td>
         <td class="ml-risk-capacity"><strong>${this.percent(100 * p.capacity, 0)}</strong><span>occupied</span></td>
         <td>${this.riskReasons(p.riskDrivers)}</td>
+        <td>${this.escape(VALIDATION_2027_01_01[p.show] || "Running — no closing date announced")}</td>
       </tr>`;
     }).join(""));
     this.bindPredictionControls(doc, predictions.predictions.length);
