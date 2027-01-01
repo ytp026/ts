@@ -85,8 +85,8 @@
       </div>
       <div class="data-art" aria-label="Growing weekly grosses graphic inspired by Evita">
         <div class="art-topline"><span>“And the Money Kept Rolling In”</span><span>Evita</span></div>
-        <div class="art-number">$42.8M</div>
-        <div class="art-caption">Weekly grosses take center stage.</div>
+        <div class="art-number" id="hero-weekly-gross">$42.8M</div>
+        <div class="art-caption" id="hero-weekly-caption">Weekly grosses take center stage.</div>
         <div class="art-chart" aria-hidden="true">
           <svg viewBox="0 0 420 170" preserveAspectRatio="none" focusable="false">
             <defs>
@@ -105,7 +105,65 @@
             </g>
           </svg>
         </div>
-        <div class="art-stats"><span>Attendance <b>Up</b></span><span>Demand <b>Strong</b></span></div>
+        <div class="art-stats"><span>Capacity <b id="hero-capacity">—</b></span><span>Shows reporting <b id="hero-shows">—</b></span></div>
+      </div>
+    </section>
+
+    <section class="reader-guide" id="headline-numbers" aria-labelledby="headline-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-label">This week on Broadway</p>
+          <h2 id="headline-title">The headline numbers</h2>
+        </div>
+        <p id="headline-asof">Loading the latest reported week…</p>
+      </div>
+      <div class="reader-guide-grid">
+        <a href="#dashboard">
+          <span>Total weekly gross</span>
+          <strong id="kpi-gross">—</strong>
+          <small id="kpi-gross-note">Sum of reported grosses, all productions.</small>
+        </a>
+        <a href="theatres.html">
+          <span>Average capacity</span>
+          <strong id="kpi-capacity">—</strong>
+          <small>Seats sold ÷ seats on sale, ticket-weighted.</small>
+        </a>
+        <a href="#dashboard">
+          <span>Biggest mover</span>
+          <strong id="kpi-mover">—</strong>
+          <small id="kpi-mover-note">Largest week-over-week gross gain among shows grossing at least $250K.</small>
+        </a>
+      </div>
+      <p class="dashboard-note" id="data-quality-note">Data quality: loading…</p>
+    </section>
+
+    <section class="reader-guide" id="reviewer-tour" aria-labelledby="reviewer-tour-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-label">For résumé reviewers</p>
+          <h2 id="reviewer-tour-title">Visiting from my résumé? A five-minute tour.</h2>
+        </div>
+        <p>An independent portfolio project by a senior data scientist — forecasting,
+           causal inference, and model monitoring on 40 years of weekly Broadway
+           grosses (54,415 show-weeks).</p>
+      </div>
+      <div class="reader-guide-grid">
+        <a href="models.html#forecast">
+          <span>01 · 2 min — Forecasting &amp; risk</span>
+          <strong>MAPE 10.7% vs. 12.1% seasonal baseline · Closing-risk AUC 0.894</strong>
+          <small>Held-out test 2024–2026, compared against simple baselines with bootstrap CIs.</small>
+        </a>
+        <a href="tony-study.html#causal-results">
+          <span>02 · 2 min — Causal inference</span>
+          <strong>Tony nomination +18.7% · Win +21.4% (associations, with CIs)</strong>
+          <small>Difference-in-differences over 39 seasons — including the placebo and
+                 pre-trend checks that do not pass.</small>
+        </a>
+        <a href="models.html#monitoring">
+          <span>03 · 1 min — MLOps &amp; monitoring</span>
+          <strong>PSI drift and live-error monitoring (snapshot)</strong>
+          <small>The monitor flags the model itself: live MAPE 19.3% vs. 10.7% backtest, data through 2026-11-01.</small>
+        </a>
       </div>
     </section>
 
@@ -269,7 +327,7 @@
       </div>
       <a
         class="email-button"
-        href="mailto:tsy235711@gmail.com?subject=Theater%20Spotlight%20feedback"
+        href="https://github.com/ytp026/ts/issues" target="_blank" rel="noopener"
       >
         Send feedback
       </a>
@@ -296,6 +354,47 @@
       financial, legal, or business decisions.
     </p>
   </footer>
+  <script>
+    (async () => {
+      try {
+        const data = await (await fetch("broadway-weekly-data.json", { cache: "no-store" })).json();
+        const rows = data.rows, latest = data.latestWeek;
+        const weeks = [...new Set(rows.map(r => r[0]))].sort();
+        const prev = weeks[weeks.length - 2];
+        const sum = (w, i) => rows.filter(r => r[0] === w).reduce((a, r) => a + (r[i] || 0), 0);
+        const gross = sum(latest, 3), prevGross = sum(prev, 3);
+        const capacity = sum(latest, 4) / sum(latest, 5);
+        const shows = rows.filter(r => r[0] === latest).length;
+        const byShow = {};
+        rows.forEach(r => { if (r[0] === latest || r[0] === prev) (byShow[r[1]] ??= {})[r[0]] = r[3]; });
+        let mover = null;
+        for (const [show, v] of Object.entries(byShow)) {
+          if (v[latest] >= 250000 && v[prev] > 0) {
+            const chg = v[latest] / v[prev] - 1;
+            if (!mover || chg > mover.chg) mover = { show, chg };
+          }
+        }
+        const money = n => "$" + (n / 1e6).toFixed(1) + "M";
+        const pct = n => (n >= 0 ? "+" : "") + (n * 100).toFixed(1) + "%";
+        document.querySelector("#hero-weekly-gross").textContent = money(gross);
+        document.querySelector("#hero-weekly-caption").textContent = `Total reported gross, week ending ${latest}.`;
+        document.querySelector("#hero-capacity").textContent = (capacity * 100).toFixed(1) + "%";
+        document.querySelector("#hero-shows").textContent = shows;
+        document.querySelector("#headline-asof").textContent = `Week ending ${latest} · updated automatically every Tuesday and Thursday.`;
+        document.querySelector("#kpi-gross").textContent = money(gross);
+        document.querySelector("#kpi-gross-note").textContent = `${pct(gross / prevGross - 1)} vs. week ending ${prev}, across ${shows} reporting productions.`;
+        document.querySelector("#kpi-capacity").textContent = (capacity * 100).toFixed(1) + "%";
+        if (mover) {
+          document.querySelector("#kpi-mover").textContent = mover.show;
+          document.querySelector("#kpi-mover-note").textContent = `${pct(mover.chg)} week over week (shows grossing at least $250K).`;
+        }
+        document.querySelector("#data-quality-note").textContent =
+          `Data quality: ${shows} productions reported for week ending ${latest}; ` +
+          `${weeks.length} weeks in the live dataset (from ${weeks[0]}); file generated ${data.generatedAt}; ` +
+          `source: Playbill weekly grosses, validated for totals, duplicates, and staleness before publishing.`;
+      } catch (e) { /* headline section keeps its loading text; dashboard reports load errors */ }
+    })();
+  </script>
   <script src="broadway-data.js"></script>
   <script src="dashboard.js?v=5"></script>
 </body>
