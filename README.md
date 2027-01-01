@@ -399,10 +399,14 @@ field from its own test results.
 - **Experiment tracking:** each run is logged to a local file-based MLflow store
   (`mlruns/`, git-ignored, uploaded as a 90-day workflow artifact) with
   parameters, metrics and pickled models.
-- **Deployment:** `.github/workflows/ml-weekly.yml` runs every Wednesday and on
-  manual dispatch. It runs the tests, retrains, batch-scores the latest live week,
-  commits the `ml/*.json` files and rebuilds GitHub Pages. There is no server, no
-  external host and no secret beyond the built-in `GITHUB_TOKEN`.
+- **Deployment:** the pipeline is designed to run as a weekly GitHub Actions
+  workflow (tests, retrain, batch-score the latest live week, commit the
+  `ml/*.json` files, rebuild GitHub Pages), but that ML workflow is not
+  currently enabled; the published model results are a frozen snapshot scored
+  on data through 2026-11-01. The box-office data refresh
+  (`.github/workflows/refresh-broadway.yml`) does run every Tuesday and
+  Thursday. There is no server, no external host and no secret beyond the
+  built-in `GITHUB_TOKEN`.
 - **Monitoring:** PSI drift for five show-level features (gross, capacity,
   average ticket, weekly change and run age), comparing the latest 8 live weeks
   with the 52 snapshot (training) weeks just before them, so long-run inflation
