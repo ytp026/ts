@@ -55,6 +55,7 @@ class HeadlineSectionTests(unittest.TestCase):
             "rescored weekly",
             "Every week the GitHub Actions job runs",
             "Weekly retraining",
+            "retrained weekly",
         ]:
             self.assertNotIn(stale_claim, html)
 
