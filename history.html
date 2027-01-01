@@ -97,6 +97,20 @@
       <p><strong>How to use this page:</strong> establish the market trend first, compare a focused year or production second, and read gross, attendance, and capacity together before drawing a conclusion.</p>
     </div>
 
+    <section class="report-section" id="real-gross" aria-labelledby="real-gross-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-label">Nominal vs. real</p>
+          <h2 id="real-gross-title">Forty years, in today's dollars</h2>
+        </div>
+        <p>Annual reported gross, nominal and adjusted to 2025 dollars with the
+           BLS CPI-U annual average. Full calendar years only (1986–2025);
+           2020–2021 reflect the COVID shutdown and reopening.</p>
+      </div>
+      <div id="real-gross-chart" role="img" aria-label="Line chart comparing nominal and inflation-adjusted annual Broadway gross, 1986 to 2025"></div>
+      <p class="dashboard-note" id="real-gross-note">Loading annual totals…</p>
+    </section>
+
     <section class="report-section" id="dashboard" aria-labelledby="report-title">
       <div class="section-heading">
         <div>
@@ -267,6 +281,44 @@
       financial, legal, or business decisions.
     </p>
   </footer>
+  <script>
+    (async () => {
+      const CPI = {1986:109.6,1987:113.6,1988:118.3,1989:124.0,1990:130.7,1991:136.2,1992:140.3,1993:144.5,1994:148.2,1995:152.4,1996:156.9,1997:160.5,1998:163.0,1999:166.6,2000:172.2,2001:177.1,2002:179.9,2003:184.0,2004:188.9,2005:195.3,2006:201.6,2007:207.3,2008:215.3,2009:214.5,2010:218.1,2011:224.9,2012:229.6,2013:233.0,2014:236.7,2015:237.0,2016:240.0,2017:245.1,2018:251.1,2019:255.7,2020:258.8,2021:271.0,2022:292.7,2023:304.7,2024:313.7,2025:321.9};
+      try {
+        const data = await (await fetch("history-dashboard-data.json", { cache: "no-store" })).json();
+        const annual = {};
+        data.rows.forEach(r => { const y = +r[1]; if (CPI[y]) annual[y] = (annual[y] || 0) + r[3]; });
+        const years = Object.keys(annual).map(Number).sort((a, b) => a - b);
+        const real = y => annual[y] * CPI[2025] / CPI[y];
+        const W = 920, H = 340, P = { l: 64, r: 16, t: 18, b: 36 };
+        const max = Math.max(...years.map(y => Math.max(annual[y], real(y)))) * 1.05;
+        const x = y => P.l + (y - years[0]) / (years[years.length - 1] - years[0]) * (W - P.l - P.r);
+        const yy = v => H - P.b - v / max * (H - P.t - P.b);
+        const line = f => years.map((y, i) => (i ? "L" : "M") + x(y).toFixed(1) + " " + yy(f(y)).toFixed(1)).join(" ");
+        const grid = [0, .25, .5, .75, 1].map(t =>
+          `<line x1="${P.l}" x2="${W - P.r}" y1="${yy(max * t / 1.05)}" y2="${yy(max * t / 1.05)}" stroke="currentColor" opacity=".15"/>` +
+          `<text x="${P.l - 8}" y="${yy(max * t / 1.05) + 4}" text-anchor="end" font-size="12" fill="currentColor" opacity=".7">$${(max * t / 1.05 / 1e9).toFixed(1)}B</text>`).join("");
+        const ticks = years.filter(y => y % 5 === 0).map(y =>
+          `<text x="${x(y)}" y="${H - 12}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">${y}</text>`).join("");
+        document.querySelector("#real-gross-chart").innerHTML =
+          `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" focusable="false">${grid}${ticks}` +
+          `<path d="${line(y => annual[y])}" fill="none" stroke="#8a8f98" stroke-width="2.5"/>` +
+          `<path d="${line(real)}" fill="none" stroke="#6D5EF5" stroke-width="3"/>` +
+          `<text x="${x(2025) - 6}" y="${yy(real(2025)) - 10}" text-anchor="end" font-size="13" font-weight="700" fill="#6D5EF5">2025 dollars</text>` +
+          `<text x="${x(2025) - 6}" y="${yy(annual[2025]) + 20}" text-anchor="end" font-size="13" fill="#8a8f98">Nominal</text></svg>`;
+        const peak = years.reduce((a, y) => real(y) > real(a) ? y : a, years[0]);
+        const b = n => "$" + (n / 1e9).toFixed(2) + "B";
+        document.querySelector("#real-gross-note").textContent =
+          `In 2025 dollars, the strongest full year was ${peak} at ${b(real(peak))}. ` +
+          `2019 grossed ${b(annual[2019])} nominal (${b(real(2019))} in 2025 dollars); ` +
+          `2025 grossed ${b(annual[2025])}. Nominal growth overstates real growth because ` +
+          `ticket prices rose with inflation — compare the purple line, not the gray one, across decades. ` +
+          `CPI-U annual averages: U.S. Bureau of Labor Statistics, series CUUR0000SA0.`;
+      } catch (e) {
+        document.querySelector("#real-gross-note").textContent = "Annual totals could not be loaded.";
+      }
+    })();
+  </script>
   <script src="dashboard-utils.js?v=4"></script>
   <script src="broadway-data.js"></script>
   <script src="history-seasonality.js?v=2"></script>
