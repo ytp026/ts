@@ -193,7 +193,7 @@
                 <th scope="col" data-risk-sort-header="capacity" aria-sort="none">
                   <button type="button" class="table-sort-button" data-risk-sort="capacity">Seats filled <span aria-hidden="true"></span></button>
                 </th>
-                <th scope="col">Reasons for risk</th>
+                <th scope="col">Next-week gross (80% interval)</th><th scope="col">Reasons for risk</th>
 
               </tr>
             </thead>
@@ -228,6 +228,11 @@
           <span>Base rate</span>
           <strong id="cal-base">—</strong>
           <small>Share of show-weeks that closed within eight weeks in the test set. Any risk score only means something against this.</small>
+        </a>
+        <a href="#methods">
+          <span>80% interval coverage</span>
+          <strong id="cal-interval">—</strong>
+          <small id="cal-interval-note">Intervals are calibrated on 2023 validation residuals; coverage is measured on the 2024+ test period.</small>
         </a>
       </div>
       <h3>Label limitations, stated plainly</h3>
@@ -350,6 +355,8 @@
           `for always predicting the base rate — a ${(skill * 100).toFixed(0)}% Brier skill score. ` +
           `AUC ${c.model.rocAuc.toFixed(3)} measures ranking; Brier also punishes overconfident probabilities.`;
         document.querySelector("#cal-base").textContent = (c.positiveRate * 100).toFixed(1) + "%";
+        const interval80 = metrics.nextWeekGross && metrics.nextWeekGross.interval80;
+        if (interval80) { document.querySelector("#cal-interval").textContent = interval80.testCoverage.toFixed(1) + "%"; document.querySelector("#cal-interval-note").textContent = "Nominal " + interval80.nominalCoverage + "%; mean width " + interval80.meanWidthPct.toFixed(1) + "% of predicted gross. Intervals are calibrated on 2023 validation residuals; coverage is measured on the 2024+ test period."; }
         const buckets = [[0, 5e5, "under $500K"], [5e5, 1e6, "$500K–$1M"], [1e6, Infinity, "over $1M"]]
           .map(([lo, hi, label]) => {
             let n = 0, ape = 0;

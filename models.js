@@ -426,7 +426,7 @@ window.MlSite = {
           <div class="ml-risk-meter" aria-hidden="true"><i style="--risk:${risk}%"></i></div>
         </td>
         <td class="ml-risk-capacity"><strong>${this.percent(100 * p.capacity, 0)}</strong><span>occupied</span></td>
-        <td>${this.riskReasons(p.riskDrivers)}</td>
+        <td>${this.money(p.predictedGross)}${p.predictedGrossLow80 != null && p.predictedGrossHigh80 != null ? ` (${this.money(p.predictedGrossLow80)}–${this.money(p.predictedGrossHigh80)})` : ""}</td><td>${this.riskReasons(p.riskDrivers)}</td>
 
       </tr>`;
     }).join(""));

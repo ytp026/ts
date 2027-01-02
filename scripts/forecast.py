@@ -213,6 +213,12 @@ def evaluate_gross(train, valid, test, features=FEATURES):
     pred_persist = test["gross"].to_numpy()
     pred_season = np.exp(test["log_gross"] + test["target_woy"].map(season).fillna(0))
     actual = test["next_gross"].to_numpy()
+    valid_pred = np.exp(valid["log_gross"] + predict(model, valid, features))
+    valid_residuals = np.log(valid["next_gross"].to_numpy() / valid_pred.to_numpy())
+    q10, q90 = np.percentile(valid_residuals, [10, 90])
+    pred_values = pred_model.to_numpy()
+    interval_low = pred_values * np.exp(q10)
+    interval_high = pred_values * np.exp(q90)
     ape = lambda p: np.abs(p - actual) / actual
     errors = {"model": ape(pred_model.to_numpy()), "persistence": ape(pred_persist),
               "seasonalPersistence": ape(pred_season.to_numpy())}
@@ -225,8 +231,14 @@ def evaluate_gross(train, valid, test, features=FEATURES):
             errors["model"], errors["seasonalPersistence"], mean_ape, test["target_week"]),
         "mapeDiffVsPersistenceCi95": paired_bootstrap(
             errors["model"], errors["persistence"], mean_ape, test["target_week"]),
+        "interval80": {
+            "nominalCoverage": 80,
+            "testCoverage": round(float(np.mean((actual >= interval_low) & (actual <= interval_high)) * 100), 1),
+            "meanWidthPct": round(float(np.mean((interval_high - interval_low) / pred_values) * 100), 1),
+            "calibration": "10th/90th percentiles of validation log residuals",
+        },
         "rounds": int(rounds), "rows": int(len(test)),
-    }, model, pred_model, pred_season
+    }, model, pred_model, pred_season, float(q10), float(q90)
 
 
 def evaluate_close(train, valid, test, features=FEATURES):
@@ -480,7 +492,7 @@ def run(root=ml_data.ROOT, use_mlflow=True):
     latest = pd.Timestamp(latest_week)
 
     g_train, g_valid, g_test = split(frame, "y_gross_chg")
-    gross_metrics, g_model, g_pred, g_season = evaluate_gross(g_train, g_valid, g_test)
+    gross_metrics, g_model, g_pred, g_season, q10, q90 = evaluate_gross(g_train, g_valid, g_test)
     c_train, c_valid, c_test = split(frame, "y_close")
     close_metrics, _, _ = evaluate_close(c_train, c_valid, c_test)
 
@@ -498,7 +510,7 @@ def run(root=ml_data.ROOT, use_mlflow=True):
                                    dtype=object)
     target = (latest + pd.Timedelta(weeks=1)).strftime("%Y-%m-%d")
     scored = [{"show": r.show, "lastWeek": latest_week, "targetWeek": target,
-               "lastGross": round(r.gross), "predictedGross": round(r.pred_gross),
+               "lastGross": round(r.gross), "predictedGross": round(r.pred_gross), "predictedGrossLow80": round(r.pred_gross * np.exp(q10)), "predictedGrossHigh80": round(r.pred_gross * np.exp(q90)),
                "capacity": ml_data.safe_float(r.capacity, 4),
                "closeProbability": ml_data.safe_float(r.p_close, 4),
                "riskDrivers": r.drivers}

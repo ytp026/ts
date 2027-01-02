@@ -128,6 +128,16 @@ class MonitoringTests(unittest.TestCase):
         frame["y"] = frame["chg_1"] * 0.5 + rng.normal(scale=0.1, size=600)
         model, rounds = forecast.select_iterations("gross", frame[:400], frame[400:], "y")
         self.assertIn(rounds, forecast.ITERATIONS)
+
+    def test_evaluate_gross_reports_interval80(self):
+        def frame(n, start):
+            return pd.DataFrame({"x": np.linspace(0, 1, n), "y_gross_chg": np.linspace(-0.1, 0.1, n), "log_gross": np.log(1000.0), "next_gross": 1000 * np.exp(np.linspace(-0.1, 0.1, n)), "target_woy": 1, "target_week": pd.date_range(start, periods=n, freq="W")})
+        metrics, _, _, _, q10, q90 = forecast.evaluate_gross(frame(60, "2021-01-03"), frame(30, "2023-01-01"), frame(30, "2024-01-07"), ["x"])
+        self.assertEqual(metrics["interval80"]["nominalCoverage"], 80)
+        self.assertGreaterEqual(metrics["interval80"]["testCoverage"], 0)
+        self.assertLessEqual(metrics["interval80"]["testCoverage"], 100)
+        self.assertGreater(metrics["interval80"]["meanWidthPct"], 0)
+        self.assertLessEqual(q10, q90)
         self.assertEqual(model.max_iter, rounds)
         self.assertEqual(len(forecast.predict(model, frame[400:])), 200)
 
