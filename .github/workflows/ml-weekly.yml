@@ -1,0 +1,72 @@
+name: ML weekly
+
+on:
+  schedule:
+    # Wednesday, after Tuesday's box-office refresh has landed.
+    - cron: "17 23 * * 3"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: broadway-site-refresh
+  cancel-in-progress: false
+
+jobs:
+  ml:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install ML dependencies
+        run: pip install -r requirements-ml.txt
+      - name: Test site and ML pipeline
+        run: |
+          python -m unittest discover -s tests -p "test_*.py"
+          node --test
+      - name: Retrain and score
+        run: |
+          python scripts/tony_causal.py
+          python scripts/forecast.py
+          python scripts/nlp_lift.py
+      - name: Upload MLflow run artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mlruns
+          path: mlruns/
+          retention-days: 90
+          if-no-files-found: ignore
+      - name: Commit changed model outputs
+        run: |
+          git add ml/*.json
+          if git diff --cached --quiet; then
+            echo "No model output changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update ML model outputs"
+          git status --porcelain
+          git checkout -- .
+          git pull --rebase origin ${{ github.event.repository.default_branch }}
+          git push origin HEAD:${{ github.event.repository.default_branch }}
+      - name: Rebuild and verify branch-based GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: python scripts/publish_pages.py --repo "$REPOSITORY" --branch "$DEFAULT_BRANCH" --commit "$(git rev-parse HEAD)"
