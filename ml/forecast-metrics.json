@@ -40,6 +40,12 @@
    -2.9883,
    -1.4445
   ],
+  "interval80": {
+   "nominalCoverage": 80,
+   "testCoverage": 73.5,
+   "meanWidthPct": 27.1,
+   "calibration": "10th/90th percentiles of validation log residuals"
+  },
   "rounds": 800,
   "rows": 4557
  },

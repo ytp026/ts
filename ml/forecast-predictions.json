@@ -8,6 +8,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 265626,
    "predictedGross": 407432,
+   "predictedGrossLow80": 365504,
+   "predictedGrossHigh80": 475921,
    "capacity": 0.9127,
    "closeProbability": 0.794,
    "riskDrivers": [
@@ -31,6 +33,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 380838,
    "predictedGross": 446764,
+   "predictedGrossLow80": 400788,
+   "predictedGrossHigh80": 521865,
    "capacity": 0.9466,
    "closeProbability": 0.7229,
    "riskDrivers": [
@@ -54,6 +58,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 580046,
    "predictedGross": 896052,
+   "predictedGrossLow80": 803841,
+   "predictedGrossHigh80": 1046678,
    "capacity": 0.7125,
    "closeProbability": 0.6186,
    "riskDrivers": [
@@ -77,6 +83,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 770923,
    "predictedGross": 913002,
+   "predictedGrossLow80": 819047,
+   "predictedGrossHigh80": 1066478,
    "capacity": 0.7323,
    "closeProbability": 0.5628,
    "riskDrivers": [
@@ -100,6 +108,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 2345900,
    "predictedGross": 2729707,
+   "predictedGrossLow80": 2448799,
+   "predictedGrossHigh80": 3188572,
    "capacity": 1.0,
    "closeProbability": 0.5622,
    "riskDrivers": [
@@ -123,6 +133,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 862251,
    "predictedGross": 985691,
+   "predictedGrossLow80": 884255,
+   "predictedGrossHigh80": 1151386,
    "capacity": 0.9229,
    "closeProbability": 0.5168,
    "riskDrivers": [
@@ -146,6 +158,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 673798,
    "predictedGross": 901843,
+   "predictedGrossLow80": 809036,
+   "predictedGrossHigh80": 1053443,
    "capacity": 0.8887,
    "closeProbability": 0.4832,
    "riskDrivers": [
@@ -169,6 +183,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 873058,
    "predictedGross": 1081339,
+   "predictedGrossLow80": 970061,
+   "predictedGrossHigh80": 1263113,
    "capacity": 0.8091,
    "closeProbability": 0.4283,
    "riskDrivers": [
@@ -192,6 +208,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 812227,
    "predictedGross": 954894,
+   "predictedGrossLow80": 856628,
+   "predictedGrossHigh80": 1115412,
    "capacity": 0.8125,
    "closeProbability": 0.3611,
    "riskDrivers": [
@@ -215,6 +233,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 1320970,
    "predictedGross": 1473724,
+   "predictedGrossLow80": 1322066,
+   "predictedGrossHigh80": 1721458,
    "capacity": 0.9116,
    "closeProbability": 0.3503,
    "riskDrivers": [
@@ -238,6 +258,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 902543,
    "predictedGross": 1077684,
+   "predictedGrossLow80": 966781,
+   "predictedGrossHigh80": 1258843,
    "capacity": 0.9873,
    "closeProbability": 0.3271,
    "riskDrivers": [
@@ -261,6 +283,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 1738199,
    "predictedGross": 1902476,
+   "predictedGrossLow80": 1706696,
+   "predictedGrossHigh80": 2222283,
    "capacity": 1.0,
    "closeProbability": 0.2692,
    "riskDrivers": [
@@ -284,6 +308,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 635781,
    "predictedGross": 963595,
+   "predictedGrossLow80": 864433,
+   "predictedGrossHigh80": 1125575,
    "capacity": 0.908,
    "closeProbability": 0.254,
    "riskDrivers": [
@@ -307,6 +333,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 927242,
    "predictedGross": 1080059,
+   "predictedGrossLow80": 968913,
+   "predictedGrossHigh80": 1261618,
    "capacity": 0.9791,
    "closeProbability": 0.2363,
    "riskDrivers": [
@@ -324,6 +352,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 222588,
    "predictedGross": 295133,
+   "predictedGrossLow80": 264761,
+   "predictedGrossHigh80": 344745,
    "capacity": 0.825,
    "closeProbability": 0.2346,
    "riskDrivers": [
@@ -347,6 +377,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 1931449,
    "predictedGross": 2343448,
+   "predictedGrossLow80": 2102288,
+   "predictedGrossHigh80": 2737383,
    "capacity": 0.9335,
    "closeProbability": 0.2242,
    "riskDrivers": [
@@ -370,6 +402,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 1821143,
    "predictedGross": 2373674,
+   "predictedGrossLow80": 2129404,
+   "predictedGrossHigh80": 2772690,
    "capacity": 0.9472,
    "closeProbability": 0.2128,
    "riskDrivers": [
@@ -393,6 +427,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 1623312,
    "predictedGross": 1952614,
+   "predictedGrossLow80": 1751675,
+   "predictedGrossHigh80": 2280850,
    "capacity": 0.8707,
    "closeProbability": 0.1901,
    "riskDrivers": [
@@ -416,6 +452,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 967440,
    "predictedGross": 1119924,
+   "predictedGrossLow80": 1004675,
+   "predictedGrossHigh80": 1308183,
    "capacity": 0.965,
    "closeProbability": 0.1783,
    "riskDrivers": [
@@ -433,6 +471,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 2020865,
    "predictedGross": 2461793,
+   "predictedGrossLow80": 2208454,
+   "predictedGrossHigh80": 2875621,
    "capacity": 0.9754,
    "closeProbability": 0.1724,
    "riskDrivers": [
@@ -456,6 +496,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 2956143,
    "predictedGross": 3105141,
+   "predictedGrossLow80": 2785598,
+   "predictedGrossHigh80": 3627117,
    "capacity": 0.9949,
    "closeProbability": 0.1098,
    "riskDrivers": [
@@ -479,6 +521,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 1747866,
    "predictedGross": 2358126,
+   "predictedGrossLow80": 2115456,
+   "predictedGrossHigh80": 2754528,
    "capacity": 0.9782,
    "closeProbability": 0.0693,
    "riskDrivers": [
@@ -502,6 +546,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 1024433,
    "predictedGross": 1346186,
+   "predictedGrossLow80": 1207653,
+   "predictedGrossHigh80": 1572480,
    "capacity": 0.9507,
    "closeProbability": 0.0653,
    "riskDrivers": [
@@ -519,6 +565,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 1271044,
    "predictedGross": 1411826,
+   "predictedGrossLow80": 1266538,
+   "predictedGrossHigh80": 1649154,
    "capacity": 0.9807,
    "closeProbability": 0.0623,
    "riskDrivers": [
@@ -536,6 +584,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 1489926,
    "predictedGross": 1841117,
+   "predictedGrossLow80": 1651651,
+   "predictedGrossHigh80": 2150609,
    "capacity": 0.9937,
    "closeProbability": 0.0578,
    "riskDrivers": [
@@ -553,6 +603,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 1331764,
    "predictedGross": 1571971,
+   "predictedGrossLow80": 1410202,
+   "predictedGrossHigh80": 1836219,
    "capacity": 0.9797,
    "closeProbability": 0.0575,
    "riskDrivers": [
@@ -576,6 +628,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 1096929,
    "predictedGross": 1269868,
+   "predictedGrossLow80": 1139188,
+   "predictedGrossHigh80": 1483333,
    "capacity": 0.9086,
    "closeProbability": 0.0526,
    "riskDrivers": [
@@ -593,6 +647,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 1665098,
    "predictedGross": 1878337,
+   "predictedGrossLow80": 1685041,
+   "predictedGrossHigh80": 2194086,
    "capacity": 0.9572,
    "closeProbability": 0.0447,
    "riskDrivers": [
@@ -610,6 +666,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 1230171,
    "predictedGross": 1478837,
+   "predictedGrossLow80": 1326653,
+   "predictedGrossHigh80": 1727431,
    "capacity": 0.9938,
    "closeProbability": 0.0353,
    "riskDrivers": [
@@ -633,6 +691,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 4188913,
    "predictedGross": 4805959,
+   "predictedGrossLow80": 4311388,
+   "predictedGrossHigh80": 5613843,
    "capacity": 1.0128,
    "closeProbability": 0.0305,
    "riskDrivers": [
@@ -650,6 +710,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 1350676,
    "predictedGross": 1672925,
+   "predictedGrossLow80": 1500768,
+   "predictedGrossHigh80": 1954144,
    "capacity": 1.0032,
    "closeProbability": 0.0289,
    "riskDrivers": [
@@ -673,6 +735,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 2626004,
    "predictedGross": 3921747,
+   "predictedGrossLow80": 3518168,
+   "predictedGrossHigh80": 4580995,
    "capacity": 0.9941,
    "closeProbability": 0.0233,
    "riskDrivers": [
@@ -696,6 +760,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 3305477,
    "predictedGross": 3740366,
+   "predictedGrossLow80": 3355453,
+   "predictedGrossHigh80": 4369123,
    "capacity": 0.9985,
    "closeProbability": 0.0186,
    "riskDrivers": [
@@ -713,6 +779,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 2014600,
    "predictedGross": 2815416,
+   "predictedGrossLow80": 2525688,
+   "predictedGrossHigh80": 3288689,
    "capacity": 0.9757,
    "closeProbability": 0.0179,
    "riskDrivers": [
@@ -736,6 +804,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 1220061,
    "predictedGross": 1653908,
+   "predictedGrossLow80": 1483707,
+   "predictedGrossHigh80": 1931930,
    "capacity": 0.979,
    "closeProbability": 0.0171,
    "riskDrivers": [
@@ -753,6 +823,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 1449450,
    "predictedGross": 1977474,
+   "predictedGrossLow80": 1773977,
+   "predictedGrossHigh80": 2309889,
    "capacity": 0.9784,
    "closeProbability": 0.013,
    "riskDrivers": [
@@ -770,6 +842,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 3271215,
    "predictedGross": 4314675,
+   "predictedGrossLow80": 3870660,
+   "predictedGrossHigh80": 5039973,
    "capacity": 0.9825,
    "closeProbability": 0.0125,
    "riskDrivers": [
@@ -787,6 +861,8 @@
    "targetWeek": "2027-01-03",
    "lastGross": 1432603,
    "predictedGross": 1607708,
+   "predictedGrossLow80": 1442262,
+   "predictedGrossHigh80": 1877964,
    "capacity": 1.0116,
    "closeProbability": 0.0118,
    "riskDrivers": [
