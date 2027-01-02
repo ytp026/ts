@@ -243,6 +243,45 @@
         <li><b>MAPE favors big shows.</b> Percentage error on a $200K week counts the same as on a $2M week, so the headline MAPE is reported next to WAPE and median APE, and split by show size above.</li>
       </ul>
     </section>
+<section class="report-section ml-section" id="decision-utility" aria-labelledby="decision-utility-title">
+<div class="section-heading">
+<div>
+<p class="section-label">Decision utility</p>
+<h2 id="decision-utility-title">What decision does each model change?</h2>
+</div>
+<p>A model is only useful if it changes a decision. For each model: the decision it informs, who acts, what being wrong costs, and how the output is used.</p>
+</div>
+<div class="ml-two-col">
+<article class="ml-panel">
+<h3>Next-week gross forecast</h3>
+<p><b>Decision:</b> set next week's marketing spend and staffing for a production.</p>
+<p><b>Who acts:</b> general manager / producer.</p>
+<p><b>Cost of being wrong:</b> over-forecast wastes ad spend on a soft week; under-forecast leaves demand unserved on a hot week — hence the 80% interval, not just a point.</p>
+<p><b>How the output is used:</b> plan to the interval midpoint, budget contingency to the low end (73.5% test coverage at nominal 80% says keep contingency honest).</p>
+</article>
+<article class="ml-panel">
+<h3>Closing-risk watchlist</h3>
+<p><b>Decision:</b> which productions get a retention push (discounting, press, group sales) this week.</p>
+<p><b>Who acts:</b> producer / marketing lead.</p>
+<p><b>Cost of being wrong:</b> a missed closing loses the last weeks of revenue entirely; a false alarm spends a small campaign on a healthy show — asymmetric, so flag at a low threshold and review weekly.</p>
+<p><b>How the output is used:</b> 20% flag threshold caught the top risks with 100% precision on the Nov 2026 snapshot validation; ranking matters more than the absolute probability.</p>
+</article>
+<article class="ml-panel">
+<h3>Tony nomination/win association</h3>
+<p><b>Decision:</b> how much to invest in awards campaigning vs direct ticket marketing.</p>
+<p><b>Who acts:</b> producer / investors.</p>
+<p><b>Cost of being wrong:</b> overspending on campaigning for an association that is partly selection (strong shows get nominated) — placebo and pre-trend checks fail, so treat +18.7%/+21.4% as an upper bound, not a causal return.</p>
+<p><b>How the output is used:</b> cap campaign budget as if the true effect were half the association.</p>
+</article>
+<article class="ml-panel">
+<h3>Review-sentiment NLP</h3>
+<p><b>Decision:</b> whether opening-week reviews justify changing ad creative or pull-quotes.</p>
+<p><b>Who acts:</b> marketing.</p>
+<p><b>Cost of being wrong:</b> reacting to noisy sentiment wastes a creative cycle; ignoring a real signal leaves bad positioning in market.</p>
+<p><b>How the output is used:</b> only act when sentiment lift is large and consistent across outlets, not on a single review.</p>
+</article>
+</div>
+</section>
 
     <section class="report-section ml-section" id="monitoring" aria-labelledby="monitoring-title">
       <div class="section-heading">
