@@ -15,7 +15,7 @@
  },
  "closingWithin8Weeks": {
   "numericOnly": {
-   "rocAuc": 0.8183,
+   "rocAuc": 0.8182,
    "averagePrecision": 0.4521,
    "brier": 0.08565,
    "rounds": 800
@@ -26,7 +26,7 @@
    "brier": 0.07914,
    "rounds": 50
   },
-  "aucLift": 0.057,
+  "aucLift": 0.0571,
   "aucLiftCi95": [
    0.0147,
    0.1061
@@ -39,19 +39,19 @@
   "numericOnly": {
    "mape": 9.461,
    "medianApe": 6.675,
-   "wape": 9.148,
+   "wape": 9.147,
    "rounds": 800
   },
   "withSentiment": {
-   "mape": 9.483,
-   "medianApe": 6.783,
+   "mape": 9.484,
+   "medianApe": 6.805,
    "wape": 9.175,
    "rounds": 800
   },
-  "mapeChange": 0.022,
+  "mapeChange": 0.023,
   "mapeChangeCi95": [
-   -0.0457,
-   0.0842
+   -0.0454,
+   0.0851
   ],
   "rows": 2596,
   "shows": 54

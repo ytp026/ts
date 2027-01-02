@@ -1,535 +1,802 @@
 {
- "dataThrough": "2026-11-01",
- "targetWeek": "2026-11-08",
+ "dataThrough": "2026-12-27",
+ "targetWeek": "2027-01-03",
  "predictions": [
   {
-   "show": "School Girls; Or, The African Mean Girls Play",
-   "lastWeek": "2026-11-01",
-   "targetWeek": "2026-11-08",
-   "lastGross": 373275,
-   "predictedGross": 409528,
-   "capacity": 0.9357,
-   "closeProbability": 0.6498,
-   "riskDrivers": [
-    {
-     "factor": "age",
-     "direction": "raises",
-     "points": 46.7,
-     "text": "New run: 7 weeks in (typical 88)"
-    },
-    {
-     "factor": "size",
-     "direction": "raises",
-     "points": 36.9,
-     "text": "Small house: 5.1K seats on sale a week (typical 8.4K)"
-    }
-   ]
-  },
-  {
-   "show": "The Imaginary Invalid",
-   "lastWeek": "2026-11-01",
-   "targetWeek": "2026-11-08",
-   "lastGross": 363031,
-   "predictedGross": 443045,
-   "capacity": 0.8978,
-   "closeProbability": 0.5303,
-   "riskDrivers": [
-    {
-     "factor": "age",
-     "direction": "raises",
-     "points": 33.8,
-     "text": "New run: 5 weeks in (typical 88)"
-    },
-    {
-     "factor": "size",
-     "direction": "raises",
-     "points": 28.4,
-     "text": "Small house: 5.9K seats on sale a week (typical 8.4K)"
-    }
-   ]
-  },
-  {
    "show": "The Fantasticks",
-   "lastWeek": "2026-11-01",
-   "targetWeek": "2026-11-08",
-   "lastGross": 305307,
-   "predictedGross": 316976,
-   "capacity": 0.9272,
-   "closeProbability": 0.1912,
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 265626,
+   "predictedGross": 407432,
+   "capacity": 0.9127,
+   "closeProbability": 0.794,
    "riskDrivers": [
     {
-     "factor": "size",
+     "factor": "age",
      "direction": "raises",
-     "points": 7.0,
-     "text": "Small house: 4.1K seats on sale a week (typical 8.4K)"
+     "points": 54.3,
+     "text": "New run: 9 weeks in (typical 59)"
+    },
+    {
+     "factor": "gross",
+     "direction": "raises",
+     "points": 20.5,
+     "text": "Low weekly gross: $266K (typical $1.3M)"
     }
    ]
   },
   {
    "show": "Downstate",
-   "lastWeek": "2026-11-01",
-   "targetWeek": "2026-11-08",
-   "lastGross": 275084,
-   "predictedGross": 282948,
-   "capacity": 0.872,
-   "closeProbability": 0.1648,
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 380838,
+   "predictedGross": 446764,
+   "capacity": 0.9466,
+   "closeProbability": 0.7229,
    "riskDrivers": [
-    {
-     "factor": "size",
-     "direction": "raises",
-     "points": 3.3,
-     "text": "Small house: 6.0K seats on sale a week (typical 8.4K)"
-    }
-   ]
-  },
-  {
-   "show": "Other Desert Cities",
-   "lastWeek": "2026-11-01",
-   "targetWeek": "2026-11-08",
-   "lastGross": 2347158,
-   "predictedGross": 2388016,
-   "capacity": 1.0,
-   "closeProbability": 0.1608,
-   "riskDrivers": [
-    {
-     "factor": "tony",
-     "direction": "raises",
-     "points": 6.4,
-     "text": "No Tony nominations"
-    },
     {
      "factor": "age",
      "direction": "raises",
-     "points": 2.4,
-     "text": "New run: 4 weeks in (typical 88)"
-    }
-   ]
-  },
-  {
-   "show": "Two Strangers (Carry a Cake Across New York)",
-   "lastWeek": "2026-11-01",
-   "targetWeek": "2026-11-08",
-   "lastGross": 396769,
-   "predictedGross": 504813,
-   "capacity": 0.5671,
-   "closeProbability": 0.1567,
-   "riskDrivers": [
+     "points": 30.5,
+     "text": "New run: 9 weeks in (typical 59)"
+    },
     {
      "factor": "gross",
      "direction": "raises",
-     "points": 10.4,
-     "text": "Low weekly gross: $397K (typical $759K)"
-    },
-    {
-     "factor": "capacity",
-     "direction": "raises",
-     "points": 8.8,
-     "text": "57% of seats filled"
-    }
-   ]
-  },
-  {
-   "show": "860",
-   "lastWeek": "2026-11-01",
-   "targetWeek": "2026-11-08",
-   "lastGross": 1353611,
-   "predictedGross": 1427981,
-   "capacity": 0.9901,
-   "closeProbability": 0.156,
-   "riskDrivers": [
-    {
-     "factor": "tony",
-     "direction": "raises",
-     "points": 5.9,
-     "text": "No Tony nominations"
-    },
-    {
-     "factor": "capacity",
-     "direction": "raises",
-     "points": 4.2,
-     "text": "99% of seats filled"
-    }
-   ]
-  },
-  {
-   "show": "Paranormal Activity",
-   "lastWeek": "2026-11-01",
-   "targetWeek": "2026-11-08",
-   "lastGross": 1094504,
-   "predictedGross": 1101073,
-   "capacity": 0.9862,
-   "closeProbability": 0.1517,
-   "riskDrivers": [
-    {
-     "factor": "age",
-     "direction": "raises",
-     "points": 6.7,
-     "text": "New run: 11 weeks in (typical 88)"
-    },
-    {
-     "factor": "tony",
-     "direction": "raises",
-     "points": 3.0,
-     "text": "No Tony nominations"
-    }
-   ]
-  },
-  {
-   "show": "Much Ado About Nothing",
-   "lastWeek": "2026-11-01",
-   "targetWeek": "2026-11-08",
-   "lastGross": 358262,
-   "predictedGross": 1256003,
-   "capacity": 1.0,
-   "closeProbability": 0.1511,
-   "riskDrivers": [
-    {
-     "factor": "size",
-     "direction": "raises",
-     "points": 3.0,
-     "text": "Small house: 1.5K seats on sale a week (typical 8.4K)"
+     "points": 21.5,
+     "text": "Low weekly gross: $381K (typical $1.3M)"
     }
    ]
   },
   {
    "show": "The Rocky Horror Show",
-   "lastWeek": "2026-11-01",
-   "targetWeek": "2026-11-08",
-   "lastGross": 970052,
-   "predictedGross": 1005915,
-   "capacity": 0.9654,
-   "closeProbability": 0.1473,
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 580046,
+   "predictedGross": 896052,
+   "capacity": 0.7125,
+   "closeProbability": 0.6186,
    "riskDrivers": [
     {
-     "factor": "trend",
+     "factor": "capacity",
      "direction": "raises",
-     "points": 8.0,
-     "text": "Sales rising: +25% vs 4 weeks ago"
+     "points": 33.3,
+     "text": "71% of seats filled"
+    },
+    {
+     "factor": "gross",
+     "direction": "raises",
+     "points": 13.1,
+     "text": "Low weekly gross: $580K (typical $1.3M)"
+    }
+   ]
+  },
+  {
+   "show": "Blue Man Group \"A New Holiday Surprise\"",
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 770923,
+   "predictedGross": 913002,
+   "capacity": 0.7323,
+   "closeProbability": 0.5628,
+   "riskDrivers": [
+    {
+     "factor": "capacity",
+     "direction": "raises",
+     "points": 37.2,
+     "text": "73% of seats filled"
+    },
+    {
+     "factor": "gross",
+     "direction": "raises",
+     "points": 12.1,
+     "text": "Low weekly gross: $771K (typical $1.3M)"
+    }
+   ]
+  },
+  {
+   "show": "Other Desert Cities",
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 2345900,
+   "predictedGross": 2729707,
+   "capacity": 1.0,
+   "closeProbability": 0.5622,
+   "riskDrivers": [
+    {
+     "factor": "age",
+     "direction": "raises",
+     "points": 39.2,
+     "text": "New run: 12 weeks in (typical 59)"
     },
     {
      "factor": "tony",
      "direction": "raises",
-     "points": 4.4,
+     "points": 8.6,
      "text": "No Tony nominations"
     }
    ]
   },
   {
    "show": "Wanted",
-   "lastWeek": "2026-11-01",
-   "targetWeek": "2026-11-08",
-   "lastGross": 508919,
-   "predictedGross": 619869,
-   "capacity": 0.8161,
-   "closeProbability": 0.1252,
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 862251,
+   "predictedGross": 985691,
+   "capacity": 0.9229,
+   "closeProbability": 0.5168,
    "riskDrivers": [
     {
      "factor": "gross",
      "direction": "raises",
-     "points": 2.7,
-     "text": "Low weekly gross: $509K (typical $759K)"
+     "points": 12.2,
+     "text": "Low weekly gross: $862K (typical $1.3M)"
+    },
+    {
+     "factor": "capacity",
+     "direction": "raises",
+     "points": 11.1,
+     "text": "92% of seats filled"
     }
    ]
   },
   {
-   "show": "Stranger Things: The First Shadow",
-   "lastWeek": "2026-11-01",
-   "targetWeek": "2026-11-08",
-   "lastGross": 568595,
-   "predictedGross": 703903,
-   "capacity": 0.7699,
-   "closeProbability": 0.1008,
+   "show": "Inter Alia",
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 673798,
+   "predictedGross": 901843,
+   "capacity": 0.8887,
+   "closeProbability": 0.4832,
+   "riskDrivers": [
+    {
+     "factor": "age",
+     "direction": "raises",
+     "points": 33.5,
+     "text": "New run: 6 weeks in (typical 59)"
+    },
+    {
+     "factor": "trend",
+     "direction": "raises",
+     "points": 8.5,
+     "text": "Sales falling: -23% vs 4 weeks ago"
+    }
+   ]
+  },
+  {
+   "show": "It's a Wonderful Life: A Live Radio Play",
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 873058,
+   "predictedGross": 1081339,
+   "capacity": 0.8091,
+   "closeProbability": 0.4283,
    "riskDrivers": [
     {
      "factor": "capacity",
      "direction": "raises",
-     "points": 5.9,
-     "text": "77% of seats filled"
+     "points": 12.7,
+     "text": "81% of seats filled"
     },
     {
      "factor": "gross",
      "direction": "raises",
-     "points": 5.6,
-     "text": "Low weekly gross: $569K (typical $759K)"
+     "points": 4.9,
+     "text": "Low weekly gross: $873K (typical $1.3M)"
     }
    ]
   },
   {
-   "show": "Just in Time",
-   "lastWeek": "2026-11-01",
-   "targetWeek": "2026-11-08",
-   "lastGross": 480804,
-   "predictedGross": 730961,
-   "capacity": 0.819,
-   "closeProbability": 0.0948,
+   "show": "Galileo",
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 812227,
+   "predictedGross": 954894,
+   "capacity": 0.8125,
+   "closeProbability": 0.3611,
    "riskDrivers": [
+    {
+     "factor": "capacity",
+     "direction": "raises",
+     "points": 15.5,
+     "text": "81% of seats filled"
+    },
+    {
+     "factor": "age",
+     "direction": "raises",
+     "points": 10.9,
+     "text": "New run: 6 weeks in (typical 59)"
+    }
+   ]
+  },
+  {
+   "show": "Now You See Me Live",
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 1320970,
+   "predictedGross": 1473724,
+   "capacity": 0.9116,
+   "closeProbability": 0.3503,
+   "riskDrivers": [
+    {
+     "factor": "capacity",
+     "direction": "raises",
+     "points": 16.6,
+     "text": "91% of seats filled"
+    },
     {
      "factor": "gross",
      "direction": "raises",
-     "points": 4.0,
-     "text": "Low weekly gross: $481K (typical $759K)"
+     "points": 5.3,
+     "text": "Low weekly gross: $1.3M (typical $1.3M)"
+    }
+   ]
+  },
+  {
+   "show": "Here There Are Blueberries",
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 902543,
+   "predictedGross": 1077684,
+   "capacity": 0.9873,
+   "closeProbability": 0.3271,
+   "riskDrivers": [
+    {
+     "factor": "age",
+     "direction": "raises",
+     "points": 19.8,
+     "text": "New run: 7 weeks in (typical 59)"
     },
     {
-     "factor": "size",
+     "factor": "tony",
      "direction": "raises",
-     "points": 3.9,
-     "text": "Small house: 5.5K seats on sale a week (typical 8.4K)"
+     "points": 5.7,
+     "text": "No Tony nominations"
     }
    ]
   },
   {
    "show": "A Few Good Men",
-   "lastWeek": "2026-11-01",
-   "targetWeek": "2026-11-08",
-   "lastGross": 1277792,
-   "predictedGross": 1382496,
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 1738199,
+   "predictedGross": 1902476,
    "capacity": 1.0,
-   "closeProbability": 0.092,
+   "closeProbability": 0.2692,
    "riskDrivers": [
     {
      "factor": "age",
-     "direction": "lowers",
-     "points": -10.7,
-     "text": "New run: 3 weeks in (typical 88)"
+     "direction": "raises",
+     "points": 16.7,
+     "text": "New run: 11 weeks in (typical 59)"
     },
+    {
+     "factor": "tony",
+     "direction": "raises",
+     "points": 7.3,
+     "text": "No Tony nominations"
+    }
+   ]
+  },
+  {
+   "show": "Just in Time",
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 635781,
+   "predictedGross": 963595,
+   "capacity": 0.908,
+   "closeProbability": 0.254,
+   "riskDrivers": [
+    {
+     "factor": "gross",
+     "direction": "raises",
+     "points": 6.6,
+     "text": "Low weekly gross: $636K (typical $1.3M)"
+    },
+    {
+     "factor": "capacity",
+     "direction": "raises",
+     "points": 6.2,
+     "text": "91% of seats filled"
+    }
+   ]
+  },
+  {
+   "show": "Paranormal Activity",
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 927242,
+   "predictedGross": 1080059,
+   "capacity": 0.9791,
+   "closeProbability": 0.2363,
+   "riskDrivers": [
+    {
+     "factor": "age",
+     "direction": "raises",
+     "points": 12.7,
+     "text": "New run: 19 weeks in (typical 59)"
+    }
+   ]
+  },
+  {
+   "show": "Awake and Sing!",
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 222588,
+   "predictedGross": 295133,
+   "capacity": 0.825,
+   "closeProbability": 0.2346,
+   "riskDrivers": [
     {
      "factor": "trend",
      "direction": "lowers",
-     "points": -5.6,
+     "points": -7.1,
      "text": "Sales trend"
+    },
+    {
+     "factor": "gross",
+     "direction": "lowers",
+     "points": -5.7,
+     "text": "Low weekly gross: $223K (typical $1.3M)"
+    }
+   ]
+  },
+  {
+   "show": "Stranger Things: The First Shadow",
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 1931449,
+   "predictedGross": 2343448,
+   "capacity": 0.9335,
+   "closeProbability": 0.2242,
+   "riskDrivers": [
+    {
+     "factor": "capacity",
+     "direction": "raises",
+     "points": 9.8,
+     "text": "93% of seats filled"
+    },
+    {
+     "factor": "trend",
+     "direction": "raises",
+     "points": 8.4,
+     "text": "Sales rising: +62% vs 4 weeks ago"
+    }
+   ]
+  },
+  {
+   "show": "Much Ado About Nothing",
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 1821143,
+   "predictedGross": 2373674,
+   "capacity": 0.9472,
+   "closeProbability": 0.2128,
+   "riskDrivers": [
+    {
+     "factor": "age",
+     "direction": "raises",
+     "points": 9.8,
+     "text": "New run: 8 weeks in (typical 59)"
+    },
+    {
+     "factor": "tony",
+     "direction": "raises",
+     "points": 6.1,
+     "text": "No Tony nominations"
+    }
+   ]
+  },
+  {
+   "show": "860",
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 1623312,
+   "predictedGross": 1952614,
+   "capacity": 0.8707,
+   "closeProbability": 0.1901,
+   "riskDrivers": [
+    {
+     "factor": "age",
+     "direction": "raises",
+     "points": 9.1,
+     "text": "New run: 12 weeks in (typical 59)"
+    },
+    {
+     "factor": "tony",
+     "direction": "raises",
+     "points": 5.6,
+     "text": "No Tony nominations"
     }
    ]
   },
   {
    "show": "Operation Mincemeat",
-   "lastWeek": "2026-11-01",
-   "targetWeek": "2026-11-08",
-   "lastGross": 550216,
-   "predictedGross": 688470,
-   "capacity": 0.8006,
-   "closeProbability": 0.0708,
-   "riskDrivers": []
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 967440,
+   "predictedGross": 1119924,
+   "capacity": 0.965,
+   "closeProbability": 0.1783,
+   "riskDrivers": [
+    {
+     "factor": "capacity",
+     "direction": "raises",
+     "points": 2.2,
+     "text": "97% of seats filled"
+    }
+   ]
   },
   {
-   "show": "Oh, Mary!",
-   "lastWeek": "2026-11-01",
-   "targetWeek": "2026-11-08",
-   "lastGross": 1309171,
-   "predictedGross": 1408884,
-   "capacity": 0.9895,
-   "closeProbability": 0.0497,
-   "riskDrivers": []
+   "show": "Dolly: A True Original Musical",
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 2020865,
+   "predictedGross": 2461793,
+   "capacity": 0.9754,
+   "closeProbability": 0.1724,
+   "riskDrivers": [
+    {
+     "factor": "capacity",
+     "direction": "lowers",
+     "points": -2.6,
+     "text": "98% of seats filled"
+    },
+    {
+     "factor": "size",
+     "direction": "lowers",
+     "points": -2.6,
+     "text": "Large house: 13.3K seats on sale a week (typical 8.7K)"
+    }
+   ]
   },
   {
    "show": "MJ The Musical",
-   "lastWeek": "2026-11-01",
-   "targetWeek": "2026-11-08",
-   "lastGross": 1616111,
-   "predictedGross": 1712669,
-   "capacity": 0.9754,
-   "closeProbability": 0.035,
-   "riskDrivers": []
-  },
-  {
-   "show": "Buena Vista Social Club",
-   "lastWeek": "2026-11-01",
-   "targetWeek": "2026-11-08",
-   "lastGross": 678878,
-   "predictedGross": 808305,
-   "capacity": 0.8948,
-   "closeProbability": 0.0333,
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 2956143,
+   "predictedGross": 3105141,
+   "capacity": 0.9949,
+   "closeProbability": 0.1098,
    "riskDrivers": [
     {
      "factor": "tony",
-     "direction": "lowers",
-     "points": -2.0,
-     "text": "Tony-nominated (10 nominations)"
+     "direction": "raises",
+     "points": 3.1,
+     "text": "No Tony nominations"
+    },
+    {
+     "factor": "trend",
+     "direction": "raises",
+     "points": 2.9,
+     "text": "Sales rising: +27% vs 4 weeks ago"
     }
    ]
   },
   {
    "show": "The Great Gatsby",
-   "lastWeek": "2026-11-01",
-   "targetWeek": "2026-11-08",
-   "lastGross": 860019,
-   "predictedGross": 1037204,
-   "capacity": 0.7901,
-   "closeProbability": 0.0296,
-   "riskDrivers": []
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 1747866,
+   "predictedGross": 2358126,
+   "capacity": 0.9782,
+   "closeProbability": 0.0693,
+   "riskDrivers": [
+    {
+     "factor": "gross",
+     "direction": "lowers",
+     "points": -2.6,
+     "text": "Strong weekly gross: $1.7M (typical $1.3M)"
+    },
+    {
+     "factor": "age",
+     "direction": "lowers",
+     "points": -2.2,
+     "text": "Long-running: 3 years in"
+    }
+   ]
   },
   {
    "show": "Maybe Happy Ending",
-   "lastWeek": "2026-11-01",
-   "targetWeek": "2026-11-08",
-   "lastGross": 616480,
-   "predictedGross": 756471,
-   "capacity": 0.8046,
-   "closeProbability": 0.0265,
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 1024433,
+   "predictedGross": 1346186,
+   "capacity": 0.9507,
+   "closeProbability": 0.0653,
    "riskDrivers": [
     {
      "factor": "tony",
      "direction": "lowers",
-     "points": -3.9,
+     "points": -11.3,
      "text": "Tony-nominated (10 nominations)"
     }
    ]
   },
   {
-   "show": "& Juliet",
-   "lastWeek": "2026-11-01",
-   "targetWeek": "2026-11-08",
-   "lastGross": 610232,
-   "predictedGross": 785569,
-   "capacity": 0.8174,
-   "closeProbability": 0.0215,
-   "riskDrivers": []
-  },
-  {
-   "show": "SIX: The Musical",
-   "lastWeek": "2026-11-01",
-   "targetWeek": "2026-11-08",
-   "lastGross": 443545,
-   "predictedGross": 608412,
-   "capacity": 0.6,
-   "closeProbability": 0.0209,
+   "show": "Buena Vista Social Club",
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 1271044,
+   "predictedGross": 1411826,
+   "capacity": 0.9807,
+   "closeProbability": 0.0623,
    "riskDrivers": [
-    {
-     "factor": "age",
-     "direction": "lowers",
-     "points": -4.5,
-     "text": "Long-running: 7 years in"
-    },
     {
      "factor": "tony",
      "direction": "lowers",
-     "points": -2.0,
-     "text": "Tony-nominated (8 nominations)"
+     "points": -5.5,
+     "text": "Tony-nominated (10 nominations)"
     }
    ]
   },
   {
    "show": "The Outsiders",
-   "lastWeek": "2026-11-01",
-   "targetWeek": "2026-11-08",
-   "lastGross": 605946,
-   "predictedGross": 809683,
-   "capacity": 0.7521,
-   "closeProbability": 0.0202,
-   "riskDrivers": []
-  },
-  {
-   "show": "Schmigadoon!",
-   "lastWeek": "2026-11-01",
-   "targetWeek": "2026-11-08",
-   "lastGross": 760089,
-   "predictedGross": 901362,
-   "capacity": 0.9022,
-   "closeProbability": 0.0188,
-   "riskDrivers": []
-  },
-  {
-   "show": "The Lost Boys",
-   "lastWeek": "2026-11-01",
-   "targetWeek": "2026-11-08",
-   "lastGross": 1110151,
-   "predictedGross": 1236234,
-   "capacity": 0.9204,
-   "closeProbability": 0.0159,
-   "riskDrivers": []
-  },
-  {
-   "show": "Aladdin",
-   "lastWeek": "2026-11-01",
-   "targetWeek": "2026-11-08",
-   "lastGross": 883171,
-   "predictedGross": 1077076,
-   "capacity": 0.8354,
-   "closeProbability": 0.0118,
-   "riskDrivers": []
-  },
-  {
-   "show": "Hamilton",
-   "lastWeek": "2026-11-01",
-   "targetWeek": "2026-11-08",
-   "lastGross": 2317475,
-   "predictedGross": 2601876,
-   "capacity": 1.0035,
-   "closeProbability": 0.0097,
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 1489926,
+   "predictedGross": 1841117,
+   "capacity": 0.9937,
+   "closeProbability": 0.0578,
    "riskDrivers": [
     {
      "factor": "tony",
      "direction": "lowers",
+     "points": -4.4,
+     "text": "Tony-nominated (11 nominations)"
+    }
+   ]
+  },
+  {
+   "show": "Oh, Mary!",
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 1331764,
+   "predictedGross": 1571971,
+   "capacity": 0.9797,
+   "closeProbability": 0.0575,
+   "riskDrivers": [
+    {
+     "factor": "gross",
+     "direction": "lowers",
      "points": -2.6,
+     "text": "Strong weekly gross: $1.3M (typical $1.3M)"
+    },
+    {
+     "factor": "capacity",
+     "direction": "lowers",
+     "points": -2.2,
+     "text": "98% of seats filled"
+    }
+   ]
+  },
+  {
+   "show": "Schmigadoon!",
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 1096929,
+   "predictedGross": 1269868,
+   "capacity": 0.9086,
+   "closeProbability": 0.0526,
+   "riskDrivers": [
+    {
+     "factor": "tony",
+     "direction": "lowers",
+     "points": -6.4,
+     "text": "Tony-nominated (12 nominations)"
+    }
+   ]
+  },
+  {
+   "show": "The Lost Boys",
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 1665098,
+   "predictedGross": 1878337,
+   "capacity": 0.9572,
+   "closeProbability": 0.0447,
+   "riskDrivers": [
+    {
+     "factor": "tony",
+     "direction": "lowers",
+     "points": -6.0,
+     "text": "Tony-nominated (12 nominations)"
+    }
+   ]
+  },
+  {
+   "show": "SIX: The Musical",
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 1230171,
+   "predictedGross": 1478837,
+   "capacity": 0.9938,
+   "closeProbability": 0.0353,
+   "riskDrivers": [
+    {
+     "factor": "age",
+     "direction": "lowers",
+     "points": -11.0,
+     "text": "Long-running: 7 years in"
+    },
+    {
+     "factor": "tony",
+     "direction": "lowers",
+     "points": -5.0,
+     "text": "Tony-nominated (8 nominations)"
+    }
+   ]
+  },
+  {
+   "show": "Hamilton",
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 4188913,
+   "predictedGross": 4805959,
+   "capacity": 1.0128,
+   "closeProbability": 0.0305,
+   "riskDrivers": [
+    {
+     "factor": "tony",
+     "direction": "lowers",
+     "points": -17.0,
      "text": "Tony-nominated (15 nominations)"
     }
    ]
   },
   {
-   "show": "The Book of Mormon",
-   "lastWeek": "2026-11-01",
-   "targetWeek": "2026-11-08",
-   "lastGross": 726212,
-   "predictedGross": 883265,
-   "capacity": 0.8629,
-   "closeProbability": 0.0096,
+   "show": "& Juliet",
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 1350676,
+   "predictedGross": 1672925,
+   "capacity": 1.0032,
+   "closeProbability": 0.0289,
    "riskDrivers": [
     {
      "factor": "tony",
      "direction": "lowers",
-     "points": -3.0,
-     "text": "Tony-nominated (13 nominations)"
+     "points": -3.1,
+     "text": "Tony-nominated (9 nominations)"
+    },
+    {
+     "factor": "age",
+     "direction": "lowers",
+     "points": -2.5,
+     "text": "Long-running: 4 years in"
+    }
+   ]
+  },
+  {
+   "show": "Wicked",
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 2626004,
+   "predictedGross": 3921747,
+   "capacity": 0.9941,
+   "closeProbability": 0.0233,
+   "riskDrivers": [
+    {
+     "factor": "tony",
+     "direction": "lowers",
+     "points": -8.2,
+     "text": "Tony-nominated (10 nominations)"
+    },
+    {
+     "factor": "age",
+     "direction": "lowers",
+     "points": -2.6,
+     "text": "Long-running: 23 years in"
     }
    ]
   },
   {
    "show": "Harry Potter and the Cursed Child",
-   "lastWeek": "2026-11-01",
-   "targetWeek": "2026-11-08",
-   "lastGross": 1629103,
-   "predictedGross": 1857479,
-   "capacity": 0.9859,
-   "closeProbability": 0.0092,
-   "riskDrivers": []
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 3305477,
+   "predictedGross": 3740366,
+   "capacity": 0.9985,
+   "closeProbability": 0.0186,
+   "riskDrivers": [
+    {
+     "factor": "tony",
+     "direction": "lowers",
+     "points": -5.6,
+     "text": "Tony-nominated (9 nominations)"
+    }
+   ]
   },
   {
-   "show": "Wicked",
-   "lastWeek": "2026-11-01",
-   "targetWeek": "2026-11-08",
-   "lastGross": 1064328,
-   "predictedGross": 1306890,
-   "capacity": 0.8786,
-   "closeProbability": 0.0085,
-   "riskDrivers": []
-  },
-  {
-   "show": "Hadestown",
-   "lastWeek": "2026-11-01",
-   "targetWeek": "2026-11-08",
-   "lastGross": 758925,
-   "predictedGross": 914198,
-   "capacity": 0.9502,
-   "closeProbability": 0.0076,
-   "riskDrivers": []
+   "show": "Aladdin",
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 2014600,
+   "predictedGross": 2815416,
+   "capacity": 0.9757,
+   "closeProbability": 0.0179,
+   "riskDrivers": [
+    {
+     "factor": "gross",
+     "direction": "lowers",
+     "points": -7.6,
+     "text": "Strong weekly gross: $2.0M (typical $1.3M)"
+    },
+    {
+     "factor": "tony",
+     "direction": "lowers",
+     "points": -2.6,
+     "text": "Tony-nominated (5 nominations)"
+    }
+   ]
   },
   {
    "show": "Chicago",
-   "lastWeek": "2026-11-01",
-   "targetWeek": "2026-11-08",
-   "lastGross": 787225,
-   "predictedGross": 921789,
-   "capacity": 0.8005,
-   "closeProbability": 0.0075,
-   "riskDrivers": []
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 1220061,
+   "predictedGross": 1653908,
+   "capacity": 0.979,
+   "closeProbability": 0.0171,
+   "riskDrivers": [
+    {
+     "factor": "tony",
+     "direction": "lowers",
+     "points": -8.0,
+     "text": "Tony-nominated (8 nominations)"
+    }
+   ]
+  },
+  {
+   "show": "The Book of Mormon",
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 1449450,
+   "predictedGross": 1977474,
+   "capacity": 0.9784,
+   "closeProbability": 0.013,
+   "riskDrivers": [
+    {
+     "factor": "tony",
+     "direction": "lowers",
+     "points": -8.6,
+     "text": "Tony-nominated (13 nominations)"
+    }
+   ]
   },
   {
    "show": "The Lion King",
-   "lastWeek": "2026-11-01",
-   "targetWeek": "2026-11-08",
-   "lastGross": 1571842,
-   "predictedGross": 1814751,
-   "capacity": 0.8944,
-   "closeProbability": 0.0071,
-   "riskDrivers": []
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 3271215,
+   "predictedGross": 4314675,
+   "capacity": 0.9825,
+   "closeProbability": 0.0125,
+   "riskDrivers": [
+    {
+     "factor": "tony",
+     "direction": "lowers",
+     "points": -8.0,
+     "text": "Tony-nominated (9 nominations)"
+    }
+   ]
+  },
+  {
+   "show": "Hadestown",
+   "lastWeek": "2026-12-27",
+   "targetWeek": "2027-01-03",
+   "lastGross": 1432603,
+   "predictedGross": 1607708,
+   "capacity": 1.0116,
+   "closeProbability": 0.0118,
+   "riskDrivers": [
+    {
+     "factor": "tony",
+     "direction": "lowers",
+     "points": -4.9,
+     "text": "Tony-nominated (14 nominations)"
+    }
+   ]
   }
  ]
 }

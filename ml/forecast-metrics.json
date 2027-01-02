@@ -1,5 +1,5 @@
 {
- "dataThrough": "2026-11-01",
+ "dataThrough": "2026-12-27",
  "trainingSnapshot": {
   "file": "grosses_snapshot_20261102.csv",
   "through": "2026-10-25",
@@ -20,7 +20,7 @@
   "model": {
    "mape": 10.659,
    "medianApe": 7.42,
-   "wape": 9.658
+   "wape": 9.659
   },
   "persistence": {
    "mape": 12.824,
@@ -33,11 +33,11 @@
    "wape": 11.052
   },
   "mapeDiffVsSeasonalCi95": [
-   -2.0098,
-   -0.9355
+   -2.0099,
+   -0.9347
   ],
   "mapeDiffVsPersistenceCi95": [
-   -2.9887,
+   -2.9883,
    -1.4445
   ],
   "rounds": 800,
@@ -75,7 +75,7 @@
   },
   {
    "feature": "log_available",
-   "importance": 0.2023
+   "importance": 0.2022
   },
   {
    "feature": "chg_1",
@@ -87,7 +87,7 @@
   },
   {
    "feature": "from_peak",
-   "importance": 0.0277
+   "importance": 0.0278
   },
   {
    "feature": "log_run_age",
