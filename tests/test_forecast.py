@@ -131,7 +131,7 @@ class MonitoringTests(unittest.TestCase):
 
     def test_evaluate_gross_reports_interval80(self):
         def frame(n, start):
-            return pd.DataFrame({"x": np.linspace(0, 1, n), "y_gross_chg": np.linspace(-0.1, 0.1, n), "log_gross": np.log(1000.0), "next_gross": 1000 * np.exp(np.linspace(-0.1, 0.1, n)), "target_woy": 1, "target_week": pd.date_range(start, periods=n, freq="W")})
+            return pd.DataFrame({"x": np.linspace(0, 1, n), "y_gross_chg": np.linspace(-0.1, 0.1, n), "gross": 1000.0, "log_gross": np.log(1000.0), "next_gross": 1000 * np.exp(np.linspace(-0.1, 0.1, n)), "target_woy": 1, "target_week": pd.date_range(start, periods=n, freq="W")})
         metrics, _, _, _, q10, q90 = forecast.evaluate_gross(frame(60, "2021-01-03"), frame(30, "2023-01-01"), frame(30, "2024-01-07"), ["x"])
         self.assertEqual(metrics["interval80"]["nominalCoverage"], 80)
         self.assertGreaterEqual(metrics["interval80"]["testCoverage"], 0)
