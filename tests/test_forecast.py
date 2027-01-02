@@ -128,6 +128,8 @@ class MonitoringTests(unittest.TestCase):
         frame["y"] = frame["chg_1"] * 0.5 + rng.normal(scale=0.1, size=600)
         model, rounds = forecast.select_iterations("gross", frame[:400], frame[400:], "y")
         self.assertIn(rounds, forecast.ITERATIONS)
+        self.assertEqual(model.max_iter, rounds)
+        self.assertEqual(len(forecast.predict(model, frame[400:])), 200)
 
     def test_evaluate_gross_reports_interval80(self):
         def frame(n, start):
@@ -138,8 +140,6 @@ class MonitoringTests(unittest.TestCase):
         self.assertLessEqual(metrics["interval80"]["testCoverage"], 100)
         self.assertGreater(metrics["interval80"]["meanWidthPct"], 0)
         self.assertLessEqual(q10, q90)
-        self.assertEqual(model.max_iter, rounds)
-        self.assertEqual(len(forecast.predict(model, frame[400:])), 200)
 
 
 if __name__ == "__main__":
