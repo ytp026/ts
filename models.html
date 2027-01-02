@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Broadway gross forecasting, closing-risk model, monitoring and review-sentiment NLP — a frozen snapshot scored on data through 2026-11-01, with methods and code.">
+  <meta name="description" content="Broadway gross forecasting, closing-risk model, monitoring and review-sentiment NLP — models rescored and monitored weekly by GitHub Actions, trained on a frozen snapshot through 2026-10-25 to avoid leakage and scored on the latest weekly grosses, with methods and code.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Theater Spotlight">
   <meta property="og:title" content="ML Models | Theater Spotlight">
-  <meta property="og:description" content="Broadway gross forecasting, closing-risk model, monitoring and review-sentiment NLP — a frozen snapshot scored on data through 2026-11-01, with methods and code.">
+  <meta property="og:description" content="Broadway gross forecasting, closing-risk model, monitoring and review-sentiment NLP — models rescored and monitored weekly by GitHub Actions, trained on a frozen snapshot through 2026-10-25 to avoid leakage and scored on the latest weekly grosses, with methods and code.">
   <meta property="og:url" content="https://ytp026.github.io/ts/models.html">
   <meta property="og:image" content="https://ytp026.github.io/ts/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://ytp026.github.io/ts/og-image.png">
   <meta name="twitter:title" content="ML Models | Theater Spotlight">
-  <meta name="twitter:description" content="Broadway gross forecasting, closing-risk model, monitoring and review-sentiment NLP — a frozen snapshot scored on data through 2026-11-01, with methods and code.">
+  <meta name="twitter:description" content="Broadway gross forecasting, closing-risk model, monitoring and review-sentiment NLP — models rescored and monitored weekly by GitHub Actions, trained on a frozen snapshot through 2026-10-25 to avoid leakage and scored on the latest weekly grosses, with methods and code.">
   <title>ML Models | Theater Spotlight</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=195">
@@ -86,7 +86,7 @@
       <p class="intro">
         These models predict next week's gross and estimate the chance a production closes
         within eight weeks. Results are compared with simple baselines and checked for drift and live error.
-        This page shows a frozen snapshot scored on data through 2026-11-01;
+        This page shows models rescored and monitored weekly by GitHub Actions, trained on a frozen snapshot through 2026-10-25 to avoid leakage and scored on the latest weekly grosses;
         the weekly box-office refresh does not rescore these models.
       </p>
       <p class="ml-note">
@@ -119,8 +119,8 @@
       </div>
       <div class="reader-guide-grid">
         <a href="#forecast"><span>01 · Is it useful?</span><strong>Compare with simple baselines</strong><small>Forecast error, classification lift, and feature dependence.</small></a>
-        <a href="#predictions"><span>02 · What should I inspect?</span><strong>Review the snapshot risk scores</strong><small>Production-level estimates with local explanations.</small></a>
-        <a href="#monitoring"><span>03 · Can I trust it?</span><strong>Check drift and live error</strong><small>Snapshot health signals from the last scoring run.</small></a>
+        <a href="#predictions"><span>02 · What should I inspect?</span><strong>Review the weekly risk scores</strong><small>Production-level estimates with local explanations.</small></a>
+        <a href="#monitoring"><span>03 · Can I trust it?</span><strong>Check drift and live error</strong><small>Weekly health signals from the latest scoring run.</small></a>
       </div>
     </section>
 
@@ -159,7 +159,7 @@
       <div class="section-heading">
         <div>
           <p class="section-label">2 · Batch scoring</p>
-          <h2 id="predictions-title">Closing-risk watchlist for the week ending <span id="ml-target-week">…</span> (frozen snapshot)</h2>
+          <h2 id="predictions-title">Closing-risk watchlist for the week ending <span id="ml-target-week">…</span></h2>
         </div>
         <p>A ranked screening view for the next eight weeks. Start with the model's estimate, then read occupancy and the strongest drivers before deciding what deserves attention.</p>
       </div>
@@ -194,13 +194,13 @@
                   <button type="button" class="table-sort-button" data-risk-sort="capacity">Seats filled <span aria-hidden="true"></span></button>
                 </th>
                 <th scope="col">Reasons for risk</th>
-                <th scope="col">Status on Jan 1, 2027</th>
+
               </tr>
             </thead>
             <tbody id="ml-predictions"></tbody>
           </table>
         </div>
-        <p class="ml-note ml-reasons-note"><b class="up">&uarr;</b> pushes the estimate higher &nbsp; <b class="down">&darr;</b> pushes it lower. The model learns from past closings and cannot distinguish a planned limited engagement from a show in trouble, so new or smaller productions can rank high even when ticket sales are strong. Validation, checked Jan 1, 2027: the 8-week window ends Jan 3, 2027. Three productions had already closed (School Girls Nov 15, The Imaginary Invalid Nov 22, Two Strangers Nov 29, 2026) and three more play their final performance on Jan 3, 2027 (Stranger Things, SIX, &amp; Juliet) — 6 of 33 closed within the window, including both of the model's top two. Status sources: Playbill weekly grosses through week ending Dec 27, 2026, plus announced final-performance dates. At a 20% flag threshold (predict closing at or above 20%, staying open below it), the snapshot scores TP 2, FP 0, FN 4, TN 27: accuracy 88% versus 82% for predicting every show stays open, balanced accuracy 67%, precision 100%, recall 33%. The threshold is an operational high-confidence flag, not tuned on this snapshot; Brier score remains the primary probability metric.</p>
+        <p class="ml-note ml-reasons-note"><b class="up">&uarr;</b> pushes the estimate higher &nbsp; <b class="down">&darr;</b> pushes it lower. The model learns from past closings and cannot distinguish a planned limited engagement from a show in trouble, so new or smaller productions can rank high even when ticket sales are strong. Historical validation of the Nov 8, 2026 snapshot (not the current watchlist), checked Jan 1, 2027: the 8-week window ends Jan 3, 2027. Three productions had already closed (School Girls Nov 15, The Imaginary Invalid Nov 22, Two Strangers Nov 29, 2026) and three more play their final performance on Jan 3, 2027 (Stranger Things, SIX, &amp; Juliet) — 6 of 33 closed within the window, including both of the model's top two. Status sources: Playbill weekly grosses through week ending Dec 27, 2026, plus announced final-performance dates. At a 20% flag threshold (predict closing at or above 20%, staying open below it), the snapshot scores TP 2, FP 0, FN 4, TN 27: accuracy 88% versus 82% for predicting every show stays open, balanced accuracy 67%, precision 100%, recall 33%. The threshold is an operational high-confidence flag, not tuned on this snapshot; Brier score remains the primary probability metric.</p>
       </article>
     </section>
 
@@ -211,7 +211,7 @@
           <h2 id="calibration-title">Are the probabilities honest? Where is error worst?</h2>
         </div>
         <p>Computed in your browser from the same published JSON as the charts above
-           (snapshot, data through 2026-11-01) — nothing hand-entered.</p>
+           (updated weekly by GitHub Actions on live data) — nothing hand-entered.</p>
       </div>
       <div class="reader-guide-grid">
         <a href="#predictions">
@@ -234,7 +234,7 @@
       <ul class="ml-list">
         <li><b>Planned closings look like failures.</b> A limited engagement ending on schedule and a show closing for weak sales carry the same label, so new and smaller productions can rank high on the watchlist even when sales are strong. The score is a screening device, not a closure announcement.</li>
         <li><b>Censoring.</b> Shows still running at the snapshot date have no final outcome; their last eight weeks cannot be labeled yet and are excluded from evaluation rather than counted as survivals.</li>
-        <li><b>Precision at the top of the list is not reported</b> because the published snapshot does not include realized closing outcomes for the watchlist week. Reporting it would require the weekly rescoring job, which is not currently enabled.</li>
+        <li><b>Precision at the top of the list is not reported</b> on this page; weekly rescoring is now enabled, but realized outcomes for the current watchlist week are not known until that week has passed.</li>
         <li><b>MAPE favors big shows.</b> Percentage error on a $200K week counts the same as on a $2M week, so the headline MAPE is reported next to WAPE and median APE, and split by show size above.</li>
       </ul>
     </section>
@@ -245,7 +245,7 @@
           <p class="section-label">3 · Monitoring</p>
           <h2 id="monitoring-title">Drift and live error</h2>
         </div>
-        <p>Is the model still safe to trust? Two checks were run for this snapshot (data through 2026-11-01); they are not currently rerun weekly. <b>Drift:</b> are the scored week's inputs (gross, seats filled, ticket price, weekly change, show age) still shaped like the data the model learned from? Scored with the population stability index (PSI): under 0.1 = no real change, 0.1–0.25 = some change, over 0.25 = a big change worth checking. <b>Live error:</b> forecasts were saved when made, then compared with the gross actually reported a week later.</p>
+        <p>Is the model still safe to trust? Two checks run weekly on live data, rerun every Wednesday by GitHub Actions (ml-weekly.yml). <b>Drift:</b> are the scored week's inputs (gross, seats filled, ticket price, weekly change, show age) still shaped like the data the model learned from? Scored with the population stability index (PSI): under 0.1 = no real change, 0.1–0.25 = some change, over 0.25 = a big change worth checking. <b>Live error:</b> forecasts were saved when made, then compared with the gross actually reported a week later.</p>
       </div>
       <div class="ml-two-col">
         <article class="ml-panel">
@@ -306,7 +306,7 @@
         <article class="ml-panel">
           <h3>Deployment</h3>
           <ul class="ml-list">
-            <li>The pipeline is designed to run as a GitHub Actions workflow (tests, retrain, MLflow artifact, batch scoring, static JSON commit), but that weekly ML workflow is not currently enabled; the results above are the 2026-11-01 snapshot. Box-office data elsewhere on this site does refresh weekly.</li>
+        <li>The pipeline runs as a GitHub Actions workflow every Wednesday (ml-weekly.yml: tests, refit on the frozen training snapshot, rescoring and monitoring on live weekly box-office data, MLflow artifact, static-page refresh), so the results above are updated weekly. Box-office data elsewhere on this site also refreshes weekly.</li>
             <li>GitHub Pages serves the JSON; there is no server or external host.</li>
             <li>Code: <a href="https://github.com/ytp026/ts#2-forecasting-with-mlops-on-github-actions" target="_blank" rel="noopener">pipeline overview</a>, <a href="https://github.com/ytp026/ts/blob/main/scripts/forecast.py" target="_blank" rel="noopener">forecast.py</a>, <a href="https://github.com/ytp026/ts/blob/main/scripts/nlp_lift.py" target="_blank" rel="noopener">nlp_lift.py</a>.</li>
           </ul>

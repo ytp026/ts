@@ -47,13 +47,13 @@ class HeadlineSectionTests(unittest.TestCase):
             'id="cal-segment"',
             'id="cal-base"',
             "frozen snapshot",
-            "not currently enabled",
+            "rescored and monitored weekly",
         ]:
             self.assertIn(marker, html)
-        # The ML weekly workflow is not enabled; the page must not claim it runs.
+        # The ML weekly workflow is enabled; the page must claim weekly rescoring/monitoring but not weekly retraining on new data.
         for stale_claim in [
-            "rescored weekly",
-            "Every week the GitHub Actions job runs",
+            "weekly retraining on new data",
+            "Every week the model is retrained",
             "Weekly retraining",
             "retrained weekly",
         ]:
