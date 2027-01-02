@@ -122,7 +122,53 @@
       <div id="real-gross-chart" role="img" aria-label="Line chart comparing nominal and inflation-adjusted annual Broadway gross, 1986 to 2025"></div>
       <p class="dashboard-note" id="real-gross-note">Loading annual totals…</p>
     </section>
-
+	<section	class="report-section"	id="per-seat"	aria-labelledby="per-seat-title">
+		<p	class="section-label">Gross	per	seat	offered</p>
+		<h2	id="per-seat-title">Per	seat	offered:	removing	theatre	count	and	size</h2>
+		<p>Annual	gross	divided	by	seats	offered	that	year	(sum	of	weekly	gross	&divide;	sum	of	seats	offered),	nominal	and	adjusted	to	2025	dollars	with	CPI-U.	Full	calendar	years	only,	1986&ndash;2025.</p>
+		<div	id="per-seat-chart"	role="img"	aria-label="Line	chart	of	annual	gross	per	seat	offered,	nominal	and	in	2025	dollars,	1986	to	2025"></div>
+		<p	class="dashboard-note"	id="per-seat-note">Loading	per-seat	series&hellip;</p>
+		<script>
+		(()	=>	{
+			const	CPI	=	{1986:109.6,1987:113.6,1988:118.3,1989:124.0,1990:130.7,1991:136.2,1992:140.3,1993:144.5,1994:148.2,1995:152.4,1996:156.9,1997:160.5,1998:163.0,1999:166.6,2000:172.2,2001:177.1,2002:179.9,2003:184.0,2004:188.9,2005:195.3,2006:201.6,2007:207.342,2008:215.303,2009:214.537,2010:218.056,2011:224.939,2012:229.594,2013:232.957,2014:236.736,2015:237.017,2016:240.007,2017:245.120,2018:251.107,2019:255.657,2020:258.811,2021:270.970,2022:292.655,2023:304.702,2024:313.689,2025:321.9};
+			fetch("history-dashboard-data.json?v=1").then(r	=>	r.json()).then(data	=>	{
+				const	byYear	=	{};
+				data.rows.forEach(r	=>	{
+					const	y	=	Number(r[1]);
+					if	(y	>=	1986	&&	!(y	>	2025))	{
+						byYear[y]	=	byYear[y]	||	[0,	0];
+						byYear[y][0]	+=	Number(r[3])	||	0;
+						byYear[y][1]	+=	Number(r[5])	||	0;
+					}
+				});
+				const	years	=	Object.keys(byYear).map(Number).sort((a,	b)	=>	a	-	b);
+				const	nominal	=	y	=>	byYear[y][0]	/	byYear[y][1];
+				const	real	=	y	=>	nominal(y)	*	CPI[2025]	/	CPI[y];
+				const	W	=	920,	H	=	340,	P	=	{l:	64,	r:	24,	t:	28,	b:	42};
+				const	max	=	Math.max(...years.map(real),	...years.map(nominal))	*	1.08;
+				const	x	=	y	=>	P.l	+	(y	-	1986)	/	(2025	-	1986)	*	(W	-	P.l	-	P.r);
+				const	yy	=	v	=>	H	-	P.b	-	(v	/	max)	*	(H	-	P.t	-	P.b);
+				const	line	=	f	=>	years.map((y,	i)	=>	(i	?	"L"	:	"M")	+	x(y).toFixed(1)	+	","	+	yy(f(y)).toFixed(1)).join("\u0020");
+				const	ticks	=	[0,	50,	100,	150].filter(v	=>	!(v	>	max));
+				const	grid	=	ticks.map(v	=>	`\u003cline\tx1="${P.l}"\tx2="${W	-	P.r}"\ty1="${yy(v)}"\ty2="${yy(v)}"\tstroke="#E3E0F5"/>\u003ctext\tx="${P.l	-	8}"\ty="${yy(v)	+	4}"\ttext-anchor="end"\tfont-size="12"\tfill="#666">$${v}\u003c/text>`).join("");
+				const	xlabels	=	[1986,	1995,	2005,	2015,	2025].map(y	=>	`\u003ctext\tx="${x(y)}"\ty="${H	-	14}"\ttext-anchor="middle"\tfont-size="12"\tfill="#666">${y}\u003c/text>`).join("");
+				document.getElementById("per-seat-chart").innerHTML	=
+					`\u003csvg\tviewBox="0\t0\t${W}\t${H}"\twidth="100%"\trole="img"\taria-label="Annual\tgross\tper\tseat\toffered,\tnominal\tand\tin\t2025\tdollars,\t1986\tto\t2025">`	+	grid	+	xlabels	+
+					`\u003cpath\td="${line(nominal)}"\tfill="none"\tstroke="#9A97AD"\tstroke-width="2.5"/>`	+
+					`\u003cpath\td="${line(real)}"\tfill="none"\tstroke="#6D5EF5"\tstroke-width="3"/>`	+
+					`\u003ctext\tx="${x(2025)	-	6}"\ty="${yy(real(2025))	-	10}"\ttext-anchor="end"\tfont-size="13"\tfont-weight="700"\tfill="#6D5EF5">2025\tdollars\u003c/text>`	+
+					`\u003ctext\tx="${x(2025)	-	6}"\ty="${yy(nominal(2025))	+	18}"\ttext-anchor="end"\tfont-size="13"\tfont-weight="700"\tfill="#9A97AD">Nominal\u003c/text>\u003c/svg>`;
+				const	best	=	years.reduce((a,	y)	=>	real(y)	>	real(a)	?	y	:	a,	years[0]);
+				const	fmt	=	v	=>	"$"	+	v.toFixed(1);
+				document.getElementById("per-seat-note").textContent	=
+					`Strongest\tyear\tin\t2025\tdollars:\t${best},\tat\t${fmt(real(best))}\tper\tseat\toffered.\tReal\tgross\tper\tseat\toffered\twas\t${fmt(real(2019))}\tin\t2019\tand\t${fmt(real(2025))}\tin\t2025\t(nominal\t${fmt(nominal(2019))}\tin\t2019,\t${fmt(nominal(2025))}\tin\t2025).\tDividing\tby\tseats\toffered\tremoves\tchanges\tin\tthe\tnumber\tand\tsize\tof\ttheatres\tand\tin\tperformances,\tso\tthis\tisolates\tpricing\tpower\tand\thow\tfull\thouses\tare.`;
+			}).catch(()	=>	{
+				document.getElementById("per-seat-note").textContent	=	"Per-seat\tseries\tunavailable.";
+			});
+		})();
+		</script>
+	</section>
+				
     <section class="report-section" id="dashboard" aria-labelledby="report-title">
       <div class="section-heading">
         <div>
